@@ -512,13 +512,25 @@ function renderRegion() {
   }
 
   const pop = snap.pop[r] * ppa;
+  // moves since 1985: finished years in history plus the year in progress
+  let cumIn = 0, cumOut = 0;
+  for (const ys of [...sim.history, sim.yearStats]) {
+    for (let i = 0; i < ys.flows.length; i++) cumIn += ys.flows[i][r];
+    cumOut += ys.flows[r].reduce((s, v) => s + v, 0);
+  }
+  const net = (cumIn - cumOut) * ppa;
+  const netText = Math.abs(net) < 0.5 * ppa ? "about even"
+    : `<span style="color:${net > 0 ? "#7cd34a" : "#ff9d6e"}">${net > 0 ? "+" : "−"}${fmt(Math.abs(net))} (${net > 0 ? "receiving" : "sending"})</span>`;
   html += `<h2>${reg.name.toUpperCase()}</h2>
     <p class="note">${reg.province} province</p>
     <table><tr><td>People now</td><td class="n">${fmt(pop)}</td></tr>
     <tr><td>People in 1985</td><td class="n">${fmt(pop1985[r] * ppa)}</td></tr>
     <tr><td>Hungry farm households (last year)</td><td class="n">${h && h.nAg[r] ? Math.round((100 * h.fiAg[r]) / h.nAg[r]) + "%" : "–"}</td></tr>
     <tr><td>Trapped</td><td class="n">${fmt(snap.trapped[r] * ppa)}</td></tr>
-    <tr><td>Moved in / out this year</td><td class="n">${fmt(sim.yearStats.flows.reduce((s, row) => s + row[r], 0) * ppa)} / ${fmt(sim.yearStats.flows[r].reduce((s, v) => s + v, 0) * ppa)}</td></tr></table>`;
+    <tr><td>Moved in / out this year</td><td class="n">${fmt(sim.yearStats.flows.reduce((s, row) => s + row[r], 0) * ppa)} / ${fmt(sim.yearStats.flows[r].reduce((s, v) => s + v, 0) * ppa)}</td></tr>
+    <tr><td>Moved in / out since 1985</td><td class="n">${fmt(cumIn * ppa)} / ${fmt(cumOut * ppa)}</td></tr>
+    <tr><td>Net migration since 1985</td><td class="n">${netText}</td></tr></table>
+    <p class="note">One year's moves swing a lot, and moves in and out largely cancel: the net figure since 1985 shows whether a region is really sending or receiving people.</p>`;
 
   // jobs
   const jobs = Object.entries(snap.jobs[r]).sort((a, b) => b[1] - a[1]);
