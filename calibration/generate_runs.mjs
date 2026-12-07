@@ -9,6 +9,8 @@
 //   node calibration/generate_runs.mjs                       5,000 runs -> calibration/data/runs.csv
 //   node calibration/generate_runs.mjs --n 200 --out calibration/data/test.csv
 //   node calibration/generate_runs.mjs --noise               40 settings x 10 seeds -> noise.csv
+//   node calibration/generate_runs.mjs --n 40 --seed 333 --seedbase 90000 --out calibration/data/truths.csv
+//                                                            hidden truths for the part 3 test
 //
 // Runs in parallel on all but one CPU core, and appends each finished run to
 // the CSV straight away, so a half-finished batch is still usable.
@@ -85,7 +87,7 @@ if (isMainThread) {
     const sets = latinHypercube(+opt("sets", 40));
     sets.forEach((p, k) => { for (let r = 0; r < +opt("seeds", 10); r++) jobs.push({ id: jobs.length, set: k, params: p, seed: 1000 + k * 100 + r }); });
   } else {
-    latinHypercube(n).forEach((p, i) => jobs.push({ id: i, params: p, seed: 10000 + i }));
+    latinHypercube(n).forEach((p, i) => jobs.push({ id: i, params: p, seed: +opt("seedbase", 10000) + i }));
   }
 
   // resume: skip runs already in the output file

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MIDAS: Madagascar — calibrating the model with neural networks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/calibration/calibration.css">
+</head>
+<body>
+  <nav class="top">
+    <a href="/" class="logo">MIDAS<span>:</span>MADAGASCAR</a>
+    <a href="/" class="back">← back to the visualiser</a>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <p class="kicker">Calibration notes · parts 1–3</p>
+      <h1>Which dials matter?</h1>
+      <p class="lede">The simulation has six dials nobody can measure directly: how hard droughts bite, what it costs to live, how much more town jobs pay, and so on. Calibration means setting them so the model reproduces what really happened in Madagascar by 2018. We did it with neural networks, and the most important thing we learnt is simple:</p>
+      <p class="headline">Two dials do almost all the work. Three of the six make almost no difference to the results.</p>
+    </header>
+
+    <section>
+      <h2>1 · How much each dial moves the results</h2>
+      <p>For each dial we asked: turn it from one end of its range to the other, with everything else random, and how much of the variation in the 2018 results does it cause? 100% means that dial is the whole story; 0% means it changes nothing. "Luck" is the same measure for the simulation's random seed.</p>
+      <div id="sens-chart" class="chart"></div>
+      <p class="note">Measured with the neural-network emulator (100,000 settings per dial, a <em>total-effect sensitivity index</em>). Food insecurity is the share of farming households that go hungry; town jobs is the share of adults working in towns, which we compare with the census urban share.</p>
+      <div class="callout">
+        <p><b>Cost of living</b> decides how many farming families go hungry (99% of the variation). <b>The town wage premium</b> decides how many people work in towns (82–91%). <b>Drought strength</b> adds about a tenth to town jobs.</p>
+        <p><b>Cost of moving, money sent home and how often people reconsider moving barely register</b>: each causes less than 2% of the variation in anything we can compare with real data. Whatever values we pick for them, the 2018 picture looks the same. That means the data can't tell us their values, and it also means getting them wrong does little harm to these results.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>2 · Try it yourself</h2>
+      <p>This is the trained neural network running in your browser. It imitates the simulation: give it six dial settings and it predicts the 2018 results in a fraction of a millisecond, where the real simulation takes about six seconds. Move the dials and compare with the real figures. Then try the three dials marked <span class="tag weak">barely matters</span>.</p>
+      <div class="emu">
+        <div class="emu-dials" id="dials"></div>
+        <div class="emu-out">
+          <div class="presets">
+            <button data-preset="mid">Middle of every range</button>
+            <button data-preset="calibrated">Best fit to the census</button>
+            <button data-preset="random">Random</button>
+          </div>
+          <div class="gauges" id="gauges"></div>
+          <div id="region-chart" class="chart"></div>
+          <p class="note">Bars: the model's share of adults in town jobs. Black ticks: the 2018 census urban share. The emulator is accurate to within a few percentage points nationally; small regions are fuzzier because each one holds few simulated households.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3 · How we got here</h2>
+      <ol class="steps">
+        <li><b>Run the model 4,000 times.</b> Each run used different dial settings, spread evenly over the six ranges, and simulated 1985 to 2018. Another 400 runs repeated 40 settings with ten random seeds each, to measure how much of a result is luck. About six hours of computer time, or under an hour spread over 11 processor cores.</li>
+        <li><b>Train an emulator.</b> A small neural network (six inputs, three layers of 128 neurons, 24 outputs, about 35,000 weights) learnt to predict the results from the dials. On runs it had never seen it scored a median R² of 0.90, against a ceiling of 0.95 set by luck. Searching it for the best fit to the census beat the best of the 4,000 real runs, in seconds rather than hours.</li>
+        <li><b>Test it on a hidden truth.</b> We chose 40 dial settings ourselves, ran the real model with them and pretended each result was the census. Could the method get our settings back? <a href="#truth">The answer is below.</a></li>
+        <li><b>Next: a network that works backwards</b>, from observed results straight to the range of plausible dial settings ("simulation-based inference").</li>
+      </ol>
+    </section>
+
+    <section id="truth">
+      <h2>4 · The hidden-truth test</h2>
+      <p>For each of the 40 hidden settings, the emulator scored two million random dial settings and kept every one whose predictions landed close enough to the fake census on all 23 numbers (22 regional urban shares and food insecurity). "Close enough" is the band within which a correct answer falls 95% of the time. What remains is the cloud of settings that can't be ruled out.</p>
+      <p>Each panel plots what we hid (across) against what we recovered (up). Dots on the diagonal with short bars mean the dial is recovered well; bars that span the whole height mean the data says nothing about that dial.</p>
+      <div id="truth-chart" class="chart small-multiples"></div>
+      <div id="width-table"></div>
+      <p class="note">Bars show the middle 90% of plausible values, so for a dial we learn nothing about, the bar covers 90% of the range. "With move rate" repeats the test pretending we also knew how often people move between regions, as census migration tables would show.</p>
+      <div class="callout">
+        <p>The test confirms the sensitivity result. <b>Cost of living and the town wage premium come back</b> (correlation 0.94 with the truth). <b>The three dials that barely matter don't</b>: their bars span nearly the whole range, which is the method honestly saying "no idea". The truth was inside the bars about 90% of the time, as it should be, so the method isn't overconfident.</p>
+        <p>Adding migration data would help with one of them, <b>how often people reconsider moving</b>, but not with cost of moving or money sent home. Those two would need some other kind of evidence, or they genuinely don't matter to how the model behaves.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>5 · What calibration can't fix</h2>
+      <p>For every hidden truth, about 160,000 of the two million settings fitted all 23 numbers. For the <b>real 2018 census, none did</b>. The closest setting still misses by more than luck and emulator error allow, and the misses are in the same places every time: <b>Diana, Boeny and Analamanga</b>, the regions round the port cities and the capital, are more urban in reality than the model can make them.</p>
+      <p>When a method works on fake data but can't fit real data, the problem is the model rather than the dials. In this simulation town jobs pay the same everywhere, so nothing makes the capital or the ports special. Giving each region its own town wage is the obvious next experiment.</p>
+    </section>
+
+    <footer>
+      <p>The notebooks and scripts behind this page are in the <code>calibration</code> folder of the project. The simulation is an illustrative browser re-implementation of <a href="https://github.com/rolsmith/MIDAS-Madagascar">rolsmith/MIDAS-Madagascar</a> (Cornell's MIDAS model adapted by a University of East Anglia team). These calibration results apply to this re-implementation, not to the research model.</p>
+      <p><a href="/">← back to the visualiser</a></p>
+    </footer>
+  </main>
+
+  <script src="/calibration/calibration.js"></script>
+</body>
+</html>

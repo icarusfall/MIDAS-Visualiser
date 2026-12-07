@@ -1,0 +1,92 @@
+/* Calibration notes page: same palette as the visualiser, but a readable long-form layout. */
+:root {
+  --bg: #15131b;
+  --stone: #2a2733;
+  --stone-2: #35313f;
+  --hi: #6c6580;
+  --lo: #0d0c12;
+  --ink: #ece7d8;
+  --dim: #a59fb4;
+  --gold: #f2c94c;
+  --red: #ff5a4e;
+  --orange: #e8923a;
+  --blue: #5fb0ea;
+  --blue-2: #a9d5f5;
+  --grey: #6b6676;
+  --px: "Press Start 2P", monospace;
+  --sans: Inter, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; color: var(--ink); font: 17px/1.6 var(--sans); }
+a { color: var(--blue-2); }
+code { font-size: 0.9em; background: var(--stone); padding: 1px 5px; border-radius: 3px; }
+
+nav.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 24px; background: var(--stone); border-bottom: 3px solid var(--lo); box-shadow: 0 2px 0 var(--hi) inset; }
+.logo { font-family: var(--px); font-size: 12px; color: var(--gold); text-decoration: none; text-shadow: 2px 2px 0 #000; }
+.logo span { color: var(--red); }
+.back { font-size: 14px; color: var(--dim); text-decoration: none; }
+.back:hover { color: var(--gold); }
+
+main { max-width: 960px; margin: 0 auto; padding: 0 24px 60px; }
+.hero { padding: 48px 0 12px; }
+.kicker { font-family: var(--px); font-size: 9px; color: var(--dim); letter-spacing: 0.05em; margin: 0 0 14px; }
+h1 { font-family: var(--px); font-size: 26px; line-height: 1.4; color: var(--gold); text-shadow: 3px 3px 0 #000; margin: 0 0 20px; }
+h2 { font-family: var(--px); font-size: 13px; line-height: 1.6; color: var(--gold); margin: 0 0 14px; }
+.lede { font-size: 19px; color: var(--ink); max-width: 760px; }
+.headline { font-size: 23px; font-weight: 700; line-height: 1.4; max-width: 760px; margin: 22px 0 0;
+  padding: 18px 22px; background: var(--stone); border-left: 6px solid var(--gold); }
+
+section { padding: 34px 0 10px; border-top: 2px solid var(--stone-2); margin-top: 30px; }
+section > p { max-width: 760px; }
+.note { font-size: 14px; color: var(--dim); }
+.callout { background: var(--stone); padding: 6px 22px; margin: 18px 0; border-left: 4px solid var(--blue); max-width: 820px; }
+.tag { font-size: 12px; font-weight: 600; padding: 2px 7px; border-radius: 10px; white-space: nowrap; }
+.tag.strong { background: #4a3a10; color: var(--gold); }
+.tag.some { background: #263548; color: var(--blue-2); }
+.tag.weak { background: #2e2b36; color: var(--dim); }
+
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { fill: var(--ink); font: 13px var(--sans); }
+.chart .dim { fill: var(--dim); }
+.chart .axis { stroke: var(--grey); stroke-width: 1; }
+
+/* emulator */
+.emu { display: grid; grid-template-columns: 330px 1fr; gap: 26px; align-items: start; margin-top: 18px; }
+.emu-dials { display: flex; flex-direction: column; gap: 14px; background: var(--stone); padding: 16px 18px; border: 2px solid var(--lo); }
+.dial label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-weight: 600; font-size: 15px; }
+.dial .val { font-variant-numeric: tabular-nums; color: var(--gold); font-weight: 500; }
+.dial .help { font-size: 13px; color: var(--dim); margin: 2px 0 4px; line-height: 1.35; }
+.dial input[type=range] { width: 100%; accent-color: var(--gold); }
+.dial.weak label { color: var(--dim); }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.presets button { font: 600 13px var(--sans); color: var(--ink); background: var(--stone-2); border: 2px solid;
+  border-color: var(--hi) var(--lo) var(--lo) var(--hi); padding: 7px 12px; cursor: pointer; }
+.presets button:hover { color: var(--gold); }
+.presets button:active { border-color: var(--lo) var(--hi) var(--hi) var(--lo); }
+.gauges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.gauge { background: var(--stone); padding: 10px 12px; border: 2px solid var(--lo); }
+.gauge .lbl { font-size: 12px; color: var(--dim); }
+.gauge .big { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.gauge .cmp { font-size: 13px; color: var(--dim); }
+.gauge .cmp b { color: var(--ink); }
+
+.steps { padding-left: 22px; max-width: 800px; }
+.steps li { margin-bottom: 12px; }
+
+.small-multiples svg { max-width: 900px; }
+table { border-collapse: collapse; margin: 14px 0; font-size: 15px; }
+th, td { padding: 6px 14px; text-align: right; border-bottom: 1px solid var(--stone-2); }
+th:first-child, td:first-child { text-align: left; }
+th { font-weight: 600; color: var(--dim); font-size: 13px; }
+td.weakcell { color: var(--dim); }
+
+footer { margin-top: 40px; padding-top: 20px; border-top: 2px solid var(--stone-2); font-size: 14px; color: var(--dim); }
+
+@media (max-width: 760px) {
+  .emu { grid-template-columns: 1fr; }
+  .gauges { grid-template-columns: 1fr 1fr; }
+  h1 { font-size: 19px; }
+  .headline { font-size: 19px; }
+}
