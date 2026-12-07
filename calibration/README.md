@@ -1,0 +1,32 @@
+# Calibration with neural networks
+
+A learning project: calibrate the visualiser's simulation (`public/js/sim.js`) against real 2018 figures for Madagascar, first the traditional way and then with neural networks.
+
+| Step | File | What it does |
+|---|---|---|
+| 1 | `generate_runs.mjs` | Runs the simulation 1985–2018 thousands of times with random dial settings, on all CPU cores |
+| 1 | `01_explore_runs.ipynb` | Looks at what the dials do, how much is luck, and tries "keep the best 5%" |
+| 2 | *(next)* | A neural-network **emulator**: dials → outcomes, then search it for the best fit |
+| 3 | *(next)* | Hidden-truth test: can we recover settings we chose ourselves? |
+| 4 | *(next)* | A network that works **backwards**: outcomes → likely dials, with uncertainty |
+
+## Targets
+
+`targets.json` holds the real-world numbers, copied from Roland's `Calibration Testing/buildNextRound.m`:
+- urban share in each of the 22 regions (2018 census)
+- food insecurity among farming households (Harvey et al. 2014)
+
+The census migration tables MIDAS also calibrates against are not public, so they aren't used here.
+
+## Making the data
+
+```bash
+node calibration/generate_runs.mjs --noise     # 40 settings x 10 seeds -> data/noise.csv  (~4 min)
+node calibration/generate_runs.mjs --n 4000    # 4,000 random settings -> data/runs.csv   (~50 min on 11 cores)
+```
+
+Each finished run is appended to the CSV straight away. If you stop the script and start it again, it skips runs that are already done.
+
+## Running the notebooks
+
+Open a `.ipynb` file in VS Code, pick the Python 3.10 kernel when asked, and press **Shift+Enter** to run each cell in turn. They need `numpy`, `pandas`, `matplotlib` and (from step 2) `torch`, which are already installed on this machine.

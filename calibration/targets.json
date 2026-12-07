@@ -1,0 +1,34 @@
+{
+  "_about": "Real-world figures the model should reproduce. Copied from rolsmith/MIDAS-Madagascar, Calibration Testing/buildNextRound.m.",
+  "urban_share_2018": {
+    "_source": "2018 RGPH census (Madagascar), madagascar_migrant_population_by_region.csv: urban population / total population. Region order = model (shapefile) order.",
+    "Analamanga": 0.3784,
+    "Bongolava": 0.0663,
+    "Itasy": 0.1685,
+    "Vakinankaratra": 0.1505,
+    "Diana": 0.3396,
+    "Sava": 0.1856,
+    "Amoron'i mania": 0.1287,
+    "Atsimo-Atsinana": 0.0711,
+    "Haute matsiatra": 0.1707,
+    "Ihorombe": 0.0948,
+    "Vatovavy Fitovinany": 0.0948,
+    "Betsiboka": 0.1294,
+    "Boeny": 0.3584,
+    "Melaky": 0.1088,
+    "Sofia": 0.1207,
+    "Alaotra-Mangoro": 0.1402,
+    "Analanjirofo": 0.1582,
+    "Atsinanana": 0.2755,
+    "Androy": 0.0959,
+    "Anosy": 0.1614,
+    "Atsimo-Andrefana": 0.1418,
+    "Menabe": 0.1621
+  },
+  "food_insecurity": {
+    "_source": "Harvey et al. (2014), Phil. Trans. R. Soc. B 369:20130089: survey of 600 smallholder households, 2011. Mean 3.8 months/year without enough food; 5.5% insecure all year; 75% insecure at some point in the year.",
+    "target": 0.317,
+    "lower": 0.05,
+    "upper": 0.75
+  }
+}
