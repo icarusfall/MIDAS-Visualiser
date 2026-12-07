@@ -33,33 +33,16 @@ export const DIALS = {
   shareFraction:[0.01, 0.6],    // MIDAS incomeShareFractionMean: 0.01-0.6
   decisionRate: [0.02, 0.30],   // chance per quarter an adult reconsiders
 };
-const LAST_YEAR = 2018;          // the census year we compare against
-const FI_YEARS = [2010, 2018];   // average food insecurity over these years
+import { runAndSummarise } from "./summaries.mjs";
 
 // ------------------------------------------------------------------ worker
 if (!isMainThread) {
   const { Simulation } = await import(pathToFileURL(path.join(ROOT, "public/js/sim.js")));
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, "public/data/midas.json"), "utf8"));
-  const names = data.regions.map((r) => r.name);
   parentPort.on("message", (job) => {
     if (job === "stop") process.exit(0);
     const t0 = Date.now();
-    const sim = new Simulation(data, { ...job.params, seed: job.seed, agentsStart: workerData.agents, scenario: "SSP2" });
-    while (sim.year <= LAST_YEAR) sim.step();
-    const snap = sim.liveSnapshot();
-    const out = {};
-    // 1. share of adults with a town job, by region (the 2018 census target)
-    names.forEach((n, r) => { out["urban_" + n] = snap.adults[r] ? snap.town[r] / snap.adults[r] : 0; });
-    const adults = snap.adults.reduce((a, b) => a + b, 0);
-    out.urban_national = snap.town.reduce((a, b) => a + b, 0) / adults;
-    // 2. food insecurity among farming households, averaged over 2010-2018
-    const yrs = sim.history.filter((h) => h.year >= FI_YEARS[0] && h.year <= FI_YEARS[1]);
-    out.fi_ag = yrs.reduce((s, h) => s + h.fiAg.reduce((a, b) => a + b, 0) / Math.max(1, h.nAg.reduce((a, b) => a + b, 0)), 0) / yrs.length;
-    // 3. other things worth watching (no real target for these)
-    out.move_rate = yrs.reduce((s, h) => s + h.moves / h.pop.reduce((a, b) => a + b, 0), 0) / yrs.length;
-    out.trapped_share = yrs.reduce((s, h) => s + h.trapped / Math.max(1, h.adults), 0) / yrs.length;
-    out.capital_pop_share = snap.pop[0] / snap.pop.reduce((a, b) => a + b, 0);
-    out.mean_wealth = yrs.at(-1).meanWealth;
+    const out = runAndSummarise(Simulation, data, job.params, job.seed, workerData.agents);
     parentPort.postMessage({ id: job.id, seed: job.seed, params: job.params, out, ms: Date.now() - t0 });
   });
 }

@@ -6,7 +6,7 @@ A learning project: calibrate the visualiser's simulation (`public/js/sim.js`) a
 |---|---|---|
 | 1 | `generate_runs.mjs` | Runs the simulation 1985–2018 thousands of times with random dial settings, on all CPU cores |
 | 1 | `01_explore_runs.ipynb` | Looks at what the dials do, how much is luck, and tries "keep the best 5%" |
-| 2 | *(next)* | A neural-network **emulator**: dials → outcomes, then search it for the best fit |
+| 2 | `02_emulator.ipynb` | A neural-network **emulator** (dials → outcomes), checked against the luck ceiling, then searched for the best fit and verified with the real model (`run_one.mjs`). Saves `emulator.pt` and `calibrated_settings.json` |
 | 3 | *(next)* | Hidden-truth test: can we recover settings we chose ourselves? |
 | 4 | *(next)* | A network that works **backwards**: outcomes → likely dials, with uncertainty |
 
