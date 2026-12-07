@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MIDAS: Madagascar — how a migration model works</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <div id="map"></div>
+
+  <!-- top bar -->
+  <header id="topbar" class="panel">
+    <div class="logo">MIDAS<span>:</span>MADAGASCAR</div>
+    <div class="date"><span id="d-quarter">Q1</span> <span id="d-year">1985</span> <span id="d-phase" class="phase">OBSERVED</span></div>
+    <div class="stats">
+      <div class="stat" title="Total population represented by the simulated households"><label>PEOPLE</label><b id="s-pop">–</b></div>
+      <div class="stat" title="Households that changed region this year"><label>MOVED</label><b id="s-moves">–</b></div>
+      <div class="stat" title="Share of farming households whose savings fell last year"><label>HUNGRY</label><b id="s-hungry">–</b></div>
+      <div class="stat" title="Households that want to move but can't afford it"><label>TRAPPED</label><b id="s-trapped">–</b></div>
+      <div class="stat" title="Adults working town jobs"><label>TOWN JOBS</label><b id="s-urban">–</b></div>
+    </div>
+    <button id="btn-theme" class="theme-btn">◐ MODERN</button>
+  </header>
+
+  <!-- lens toolbar -->
+  <nav id="lenses" class="panel">
+    <div class="tb-title">MAP LENS</div>
+    <button data-lens="spei" class="active" title="Wetter or drier than normal (SPEI-6)">☂ RAIN</button>
+    <button data-lens="yield" title="How much of a normal harvest farms get this year">🌾 HARVEST</button>
+    <button data-lens="hunger" title="Share of farming households whose savings fell last year">🍚 HUNGER</button>
+    <button data-lens="growth" title="Population now compared with 1985">👥 GROWTH</button>
+    <button data-lens="wealth" title="Average household savings">💰 WEALTH</button>
+    <button data-lens="none" title="Just the land">🗺 LAND</button>
+    <div class="tb-title">SHOW</div>
+    <label class="chk"><input type="checkbox" id="show-people" checked> People</label>
+    <label class="chk"><input type="checkbox" id="show-moves" checked> Moves</label>
+    <label class="chk"><input type="checkbox" id="show-money"> Money home</label>
+    <div id="legend"></div>
+  </nav>
+
+  <!-- right side window -->
+  <aside id="side" class="panel">
+    <div class="tabs">
+      <button data-tab="advisor" class="active">ADVISOR</button>
+      <button data-tab="region">REGION</button>
+      <button data-tab="charts">CHARTS</button>
+      <button data-tab="rules">RULES</button>
+    </div>
+    <section id="tab-advisor" class="tab active"></section>
+    <section id="tab-region" class="tab"><p class="hint">Click a region on the map to inspect it.</p></section>
+    <section id="tab-charts" class="tab"></section>
+    <section id="tab-rules" class="tab"></section>
+  </aside>
+
+  <!-- bottom transport + ticker -->
+  <footer id="bottom" class="panel">
+    <div class="transport">
+      <button id="btn-pause" title="Pause">❚❚</button>
+      <button data-speed="1" title="Slow">▶</button>
+      <button data-speed="2" class="active" title="Normal">▶▶</button>
+      <button data-speed="3" title="Fast">▶▶▶</button>
+      <button id="btn-restart" title="Start again from 1985">↺ 1985</button>
+    </div>
+    <div class="timeline" title="Observed climate until 2022, scenario projections after">
+      <div class="tl-observed"></div><div id="tl-fill"></div>
+      <span class="tl-l">1985</span><span class="tl-m">2022</span><span class="tl-r">2085</span>
+    </div>
+    <div id="ticker"><span>Welcome to Madagascar, 1985.</span></div>
+  </footer>
+
+  <!-- tooltip and modal -->
+  <div id="tooltip"></div>
+  <div id="modal" class="hidden"><div class="modal-box panel" id="modal-box"></div></div>
+  <div id="loading" class="panel">LOADING THE WORLD…</div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "midas-visualiser",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An interactive explainer for the MIDAS-Madagascar migration model",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build-data": "python -I scripts/build_data.py ../MIDAS-Madagascar"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
