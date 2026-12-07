@@ -94,12 +94,14 @@ function newSim() {
 const THEMES = {
   retro: {
     mapbox: "mapbox://styles/mapbox/satellite-streets-v12", terrain: 1.8, bg: "#0f2b40", land: "#3e5b38",
+    shade: 0.85, shadow: "rgba(10,6,0,0.9)", highlight: "rgba(255,240,200,0.35)",
     fog: { color: "#1a2433", "high-color": "#0b1020", "horizon-blend": 0.08, "space-color": "#05060c", "star-intensity": 0.4 },
     outline: "#ffffff", outlineOpacity: 0.55, selected: "#f2c94c", village: "#6b4a2b", villageStroke: "#000",
     move: "#ffffff", forced: "#ff4d3d", money: "#f2c94c", stroke: "#000", lensOpacity: 0.5,
   },
   modern: {
-    mapbox: "mapbox://styles/mapbox/dark-v11", terrain: 1.2, bg: "#0b0f17", land: "#1c2330",
+    mapbox: "mapbox://styles/mapbox/dark-v11", terrain: 1.6, bg: "#0b0f17", land: "#1c2330",
+    shade: 0.9, shadow: "rgba(0,0,0,0.95)", highlight: "rgba(203,213,225,0.3)",
     fog: { color: "#0b0f17", "high-color": "#111827", "horizon-blend": 0.05, "space-color": "#05070b", "star-intensity": 0.15 },
     outline: "#cbd5e1", outlineOpacity: 0.35, selected: "#38bdf8", village: "#64748b", villageStroke: "#0b0f17",
     move: "#5eead4", forced: "#fb7185", money: "#fbbf24", stroke: "#0b0f17", lensOpacity: 0.55,
@@ -117,7 +119,7 @@ function styleFor(name) {
 
 function buildMap() {
   map = new gl.Map({
-    container: "map", style: styleFor(theme), center: [46.6, -19.3], zoom: 5.1, pitch: usingMapbox ? 40 : 0, bearing: usingMapbox ? -12 : 0,
+    container: "map", style: styleFor(theme), center: [46.6, -19.3], zoom: 5.1, pitch: usingMapbox ? 52 : 0, bearing: usingMapbox ? -12 : 0,
     maxBounds: [[36, -30], [58, -9]], attributionControl: true,
   });
   map.addControl(new gl.NavigationControl({ visualizePitch: true }), "top-right");
@@ -159,12 +161,23 @@ function buildMap() {
     const T = THEMES[theme];
     if (usingMapbox) {
       if (!map.getSource("dem")) map.addSource("dem", { type: "raster-dem", url: "mapbox://mapbox.mapbox-terrain-dem-v1", tileSize: 512, maxzoom: 14 });
-      map.setTerrain({ source: "dem", exaggeration: T.terrain });
+      // Exaggerate height more when zoomed out: the highlands are ~1.5 km
+      // high on an island ~1,500 km long, so true scale looks flat.
+      map.setTerrain({ source: "dem", exaggeration: ["interpolate", ["linear"], ["zoom"], 4.5, T.terrain * 3, 7, T.terrain * 2, 10, T.terrain * 1.2] });
       map.setFog(T.fog);
     }
     map.addSource("regions", { type: "geojson", data: data.boundaries });
     if (!usingMapbox) map.addLayer({ id: "land", type: "fill", source: "regions", paint: { "fill-color": T.land } });
     map.addLayer({ id: "lens", type: "fill", source: "regions", paint: { "fill-color": "rgba(0,0,0,0)", "fill-opacity": usingMapbox ? T.lensOpacity : 0.8 } });
+    // Hill shading drawn over the lens colours so ridges and valleys show
+    // through. Mapbox DEM with a token; free AWS Terrarium tiles otherwise.
+    if (!map.getSource("dem-shade")) map.addSource("dem-shade", usingMapbox
+      ? { type: "raster-dem", url: "mapbox://mapbox.mapbox-terrain-dem-v1", tileSize: 512, maxzoom: 14 }
+      : { type: "raster-dem", tiles: ["https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"], encoding: "terrarium", tileSize: 256, maxzoom: 13,
+          attribution: "Terrain: Mapzen / AWS Terrain Tiles" });
+    map.addLayer({ id: "hillshade", type: "hillshade", source: "dem-shade", paint: {
+      "hillshade-exaggeration": T.shade, "hillshade-shadow-color": T.shadow, "hillshade-highlight-color": T.highlight,
+      "hillshade-accent-color": T.shadow, "hillshade-illumination-direction": 315 } });
     map.addLayer({ id: "outline", type: "line", source: "regions", paint: {
       "line-color": ["case", ["boolean", ["feature-state", "sel"], false], T.selected, T.outline],
       "line-width": ["case", ["boolean", ["feature-state", "sel"], false], 3.5, 0.8],
@@ -674,7 +687,7 @@ function syncRules() {
 }
 
 // ------------------------------------------------------------------ advisor / tour
-const flyTo = (lon, lat, zoom, pitch) => map.flyTo({ center: [lon, lat], zoom, pitch: usingMapbox ? pitch ?? 45 : 0, duration: 2500, essential: true });
+const flyTo = (lon, lat, zoom, pitch) => map.flyTo({ center: [lon, lat], zoom, pitch: usingMapbox ? Math.max(50, pitch ?? 50) : 0, duration: 2500, essential: true });
 const regionByName = (n) => data.regions.findIndex((r) => r.name === n);
 
 const TOUR = [
