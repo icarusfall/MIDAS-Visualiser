@@ -199,8 +199,25 @@ function drawTruths(D) {
     <tr><th>Dial</th><th>Bar width,<br>census + survey</th><th>Bar width,<br>with move rate</th><th>Recovered vs truth<br>(correlation)</th></tr>${rows}</table>`;
 }
 
-fetch("/calibration/data.json").then((r) => r.json()).then((D) => {
+// ---------------------------------------------------------------- 5. backwards network
+function drawBackward(D) {
+  const box = document.getElementById("backward-table");
+  if (!box || !D.backward) return;
+  const v = D.backward.vs_part3, dials = Object.keys(D.dials), names = Object.keys(v["part 4: width"]);
+  const rows = dials.map((d, i) => {
+    const n = names[i], [cls, txt] = strength(D, d);
+    const w3 = v["part 3: width"][n], w4 = v["part 4: width"][n];
+    return `<tr><td>${DIAL_INFO[d].name} <span class="tag ${cls}">${txt}</span></td>
+      <td class="${w3 > 0.75 ? "weakcell" : ""}">${pct(w3)}</td><td class="${w4 > 0.75 ? "weakcell" : ""}">${pct(w4)}</td>
+      <td>${pct(v["part 4: truth inside"][n])}</td></tr>`;
+  }).join("");
+  box.innerHTML = `<table><tr><th>Dial</th><th>Bar width,<br>tolerance bands</th><th>Bar width,<br>backwards network</th><th>Truth inside<br>(40 hidden truths)</th></tr>${rows}</table>`;
+}
+
+// no-cache: results change whenever the notebooks are re-run
+fetch("/calibration/data.json", { cache: "no-cache" }).then((r) => r.json()).then((D) => {
   drawSensitivity(D);
   setupEmulator(D);
   drawTruths(D);
+  drawBackward(D);
 });

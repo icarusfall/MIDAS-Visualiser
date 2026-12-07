@@ -8,7 +8,7 @@ A learning project: calibrate the visualiser's simulation (`public/js/sim.js`) a
 | 1 | `01_explore_runs.ipynb` | Looks at what the dials do, how much is luck, and tries "keep the best 5%" |
 | 2 | `02_emulator.ipynb` | A neural-network **emulator** (dials → outcomes), checked against the luck ceiling, then searched for the best fit and verified with the real model (`run_one.mjs`). Saves `emulator.pt` and `calibrated_settings.json` |
 | 3 | `03_hidden_truth.ipynb` | Which dials matter at all (sensitivity), then a **hidden-truth test**: 40 settings we chose ourselves (`data/truths.csv`), run through the real model, then recovered from their results. Also asks what migration data would add, and shows the real census can't be fitted. Saves `hidden_truth_summary.json` and `data/truth_recovery.csv` |
-| 4 | *(next)* | A network that works **backwards**: outcomes → likely dials, with uncertainty |
+| 4 | `04_backwards_network.ipynb` | A network that works **backwards** (neural posterior estimation): 23 observed numbers → a cloud of plausible dials, as a mixture of 8 bell-shaped blobs. Trained on 300,000 emulator runs with real-run scatter added, checked for honest error bars, marked against part 3's hidden truths, and applied to the real census. Saves `backward.pt` and `backward_summary.json` |
 
 ## Headline result
 

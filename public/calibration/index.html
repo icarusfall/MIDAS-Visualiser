@@ -17,7 +17,7 @@
 
   <main>
     <header class="hero">
-      <p class="kicker">Calibration notes · parts 1–3</p>
+      <p class="kicker">Calibration notes · parts 1–4</p>
       <h1>Which dials matter?</h1>
       <p class="lede">The simulation has six dials nobody can measure directly: how hard droughts bite, what it costs to live, how much more town jobs pay, and so on. Calibration means setting them so the model reproduces what really happened in Madagascar by 2018. We did it with neural networks, and the most important thing we learnt is simple:</p>
       <p class="headline">Two dials do almost all the work. Three of the six make almost no difference to the results.</p>
@@ -58,7 +58,7 @@
         <li><b>Run the model 4,000 times.</b> Each run used different dial settings, spread evenly over the six ranges, and simulated 1985 to 2018. Another 400 runs repeated 40 settings with ten random seeds each, to measure how much of a result is luck. About six hours of computer time, or under an hour spread over 11 processor cores.</li>
         <li><b>Train an emulator.</b> A small neural network (six inputs, three layers of 128 neurons, 24 outputs, about 35,000 weights) learnt to predict the results from the dials. On runs it had never seen it scored a median R² of 0.90, against a ceiling of 0.95 set by luck. Searching it for the best fit to the census beat the best of the 4,000 real runs, in seconds rather than hours.</li>
         <li><b>Test it on a hidden truth.</b> We chose 40 dial settings ourselves, ran the real model with them and pretended each result was the census. Could the method get our settings back? <a href="#truth">The answer is below.</a></li>
-        <li><b>Next: a network that works backwards</b>, from observed results straight to the range of plausible dial settings ("simulation-based inference").</li>
+        <li><b>Train a network that works backwards</b>, from observed results straight to the range of plausible dial settings ("simulation-based inference"). <a href="#backwards">Results below.</a></li>
       </ol>
     </section>
 
@@ -76,7 +76,19 @@
     </section>
 
     <section>
-      <h2>5 · What calibration can't fix</h2>
+      <h2>5 · A network that works backwards</h2>
+      <p>Part 4 trained a second neural network to answer the calibration question in one step: give it the 23 observed numbers and it returns a whole cloud of plausible dial settings, described as a mixture of eight bell-shaped blobs. It learnt from 300,000 runs manufactured with the emulator, each given a realistic dose of luck borrowed from a real run. Nobody told it which dials matter.</p>
+      <p>On the same 40 hidden truths it answers in milliseconds, where the method above needed two million emulator calls per question, and its bars are narrower:</p>
+      <div id="backward-table"></div>
+      <p class="note">Width: the middle 90% of plausible values as a share of the dial's full range (90% means nothing was learnt). On 600 unseen test runs the truth landed inside the network's 90% range 88–92% of the time for every dial, so it isn't overconfident.</p>
+      <div class="callout">
+        <p>The network found the same headline on its own: <b>cost of moving and money sent home stay unknowable</b> (bars near 90%). It squeezes more out of the data than the tolerance-band method, though: drought strength is placed much better (bar width 51% of its range, down from 81%), and how often people reconsider is narrowed a little (63%). "Barely matters" means a faint signal, not none, and the network can pick up a faint signal across 22 regions once the big dials are pinned down.</p>
+        <p>Asked about the <b>real</b> census, it puts drought strength against the very top of its allowed range and how often people reconsider against the very bottom. Dials piled against a wall are another sign that the model is being stretched to fit something it can't naturally produce.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>6 · What calibration can't fix</h2>
       <p>For every hidden truth, about 160,000 of the two million settings fitted all 23 numbers. For the <b>real 2018 census, none did</b>. The closest setting still misses by more than luck and emulator error allow, and the misses are in the same places every time: <b>Diana, Boeny and Analamanga</b>, the regions round the port cities and the capital, are more urban in reality than the model can make them.</p>
       <p>When a method works on fake data but can't fit real data, the problem is the model rather than the dials. In this simulation town jobs pay the same everywhere, so nothing makes the capital or the ports special. Giving each region its own town wage is the obvious next experiment.</p>
     </section>

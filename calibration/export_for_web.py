@@ -1,6 +1,7 @@
 """export_for_web.py: pack the calibration results for the website's /calibration page.
 
 Reads emulator.pt (part 2), hidden_truth_summary.json and data/truth_recovery.csv (part 3),
+backward_summary.json (part 4, if present),
 calibrated_settings.json and targets.json, and writes public/calibration/data.json.
 The page runs the emulator itself in the browser, so the network's weights go in too.
 
@@ -45,6 +46,12 @@ data = {
              "truths_within_bands_median": summary["fake_settings_within_bands_median"]},
     "calibrated": calibrated["params"],
 }
+# part 4: the backwards network, if its notebook has been run
+bpath = os.path.join(HERE, "backward_summary.json")
+if os.path.exists(bpath):
+    b = json.load(open(bpath))
+    data["backward"] = {"vs_part3": b["truths_vs_part3"], "real_census": b["real_census"],
+                        "test_inside": b["test_check"]["emulator-boosted: truth inside"]}
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump(data, open(OUT, "w"), separators=(",", ":"))
 print(f"wrote {os.path.relpath(OUT)} ({os.path.getsize(OUT) / 1024:.0f} KB)")
