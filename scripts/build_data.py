@@ -14,6 +14,10 @@ Standard library only. Reads:
     Data/GRMA_yield_{crop}_{SSP}.csv             yield factors 1985-2085
     Data/utility_layers_v1.csv                   ways of earning a living
     Data/survival_{SSP}.csv, fertility_{SSP}.csv national demography
+and, from this repo:
+    calibration/census/regional_population_1993_2018.csv
+                                                 1985 population per region estimated
+                                                 from the 1993 census (pop1985Census)
 """
 
 import csv
@@ -220,6 +224,17 @@ def main(repo):
             "pop1985": round(float(r[h.index("1985_pop")])),
         })
     names = [r["name"] for r in regions]
+
+    # --- census-based 1985 estimate (RGPH 1993, see calibration/census) -----
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    with open(os.path.join(here, "calibration", "census", "regional_population_1993_2018.csv"),
+              newline="", encoding="utf-8") as f:
+        census = {r["region"]: int(r["est1985"]) for r in csv.DictReader(f)}
+    missing = [n for n in names if n not in census]
+    if missing:
+        raise SystemExit("No census population for " + ", ".join(missing))
+    for reg in regions:
+        reg["pop1985Census"] = census[reg["name"]]
 
     # --- boundaries ---------------------------------------------------------
     feats = shp_to_features(os.path.join(D, "Mada Admin 2", "Admin_2_lat_lon.shp"),

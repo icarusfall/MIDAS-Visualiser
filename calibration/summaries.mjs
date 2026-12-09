@@ -24,6 +24,13 @@ export function runAndSummarise(Simulation, data, params, seed, agents = 2500) {
   // 4. where people live: each region's share of the population (a target for model v2)
   const popTotal = snap.pop.reduce((a, b) => a + b, 0);
   data.regions.forEach((reg, r) => { out["pop_" + reg.name] = snap.pop[r] / popTotal; });
+  // 5. net migration 1985-2018 into each region, per person living there in 2018
+  //    (compared with the census's lifetime migration: born elsewhere minus born here and gone)
+  data.regions.forEach((reg, r) => {
+    let net = 0;
+    for (const h of sim.history) for (let o = 0; o < data.regions.length; o++) net += h.flows[o][r] - h.flows[r][o];
+    out["net_" + reg.name] = snap.pop[r] ? net / snap.pop[r] : 0;
+  });
   out.mean_wealth = yrs.at(-1).meanWealth;
   return out;
 }

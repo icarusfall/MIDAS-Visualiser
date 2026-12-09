@@ -1,0 +1,140 @@
+{
+  "sensitivity": {
+    "food insecurity": {
+      "droughtScale": 0.0156,
+      "subsistence": 0.9672,
+      "urbanMult": 0.0333,
+      "movingCost": 0.0009,
+      "shareFraction": 0.0147,
+      "decisionRate": 0.0016,
+      "capScale": 0.007,
+      "hardshipReview": 0.0005,
+      "(luck)": 0.0002
+    },
+    "town jobs, national": {
+      "droughtScale": 0.0263,
+      "subsistence": 0.036,
+      "urbanMult": 0.3483,
+      "movingCost": 0.0007,
+      "shareFraction": 0.0054,
+      "decisionRate": 0.0011,
+      "capScale": 0.6678,
+      "hardshipReview": 0.0005,
+      "(luck)": 0.0039
+    },
+    "town jobs, average region": {
+      "droughtScale": 0.0666,
+      "subsistence": 0.1884,
+      "urbanMult": 0.3428,
+      "movingCost": 0.0044,
+      "shareFraction": 0.0404,
+      "decisionRate": 0.0096,
+      "capScale": 0.3416,
+      "hardshipReview": 0.0016,
+      "(luck)": 0.2252
+    }
+  },
+  "band": {
+    "s_urban_Analamanga": 0.1268422305768371,
+    "s_urban_Bongolava": 0.7759389138480104,
+    "s_urban_Itasy": 0.06422595352358994,
+    "s_urban_Vakinankaratra": 0.024933950490483317,
+    "s_urban_Diana": 0.1768011759308588,
+    "s_urban_Sava": 0.089519887146749,
+    "s_urban_Amoron'i mania": 0.059304970074996737,
+    "s_urban_Atsimo-Atsinana": 0.10556947260731878,
+    "s_urban_Haute matsiatra": 0.15359144994318735,
+    "s_urban_Ihorombe": 0.8570480635913691,
+    "s_urban_Vatovavy Fitovinany": 0.10569131546056199,
+    "s_urban_Betsiboka": 0.8701191262907103,
+    "s_urban_Boeny": 0.3264035393088746,
+    "s_urban_Melaky": 0.8821610505358507,
+    "s_urban_Sofia": 0.07919141211253446,
+    "s_urban_Alaotra-Mangoro": 0.1287422566098657,
+    "s_urban_Analanjirofo": 0.10945098011811438,
+    "s_urban_Atsinanana": 0.16263860177958175,
+    "s_urban_Androy": 0.1202894350406433,
+    "s_urban_Anosy": 0.22838577305691388,
+    "s_urban_Atsimo-Andrefana": 0.22247288580608096,
+    "s_urban_Menabe": 0.803807592621838,
+    "s_pop_Analamanga": 0.03763350466166458,
+    "s_fi_ag": 0.12975020632706546
+  },
+  "census": {
+    "census: range width": {
+      "droughtScale": 0.866,
+      "subsistence": 0.287,
+      "urbanMult": 0.631,
+      "movingCost": 0.896,
+      "shareFraction": 0.826,
+      "decisionRate": 0.869,
+      "capScale": 0.53,
+      "hardshipReview": 0.898
+    },
+    "census: truth inside": {
+      "droughtScale": 0.9,
+      "subsistence": 0.9,
+      "urbanMult": 0.85,
+      "movingCost": 0.9,
+      "shareFraction": 0.9,
+      "decisionRate": 0.925,
+      "capScale": 0.975,
+      "hardshipReview": 0.9
+    },
+    "census: correlation": {
+      "droughtScale": 0.459,
+      "subsistence": 0.959,
+      "urbanMult": 0.784,
+      "movingCost": 0.233,
+      "shareFraction": 0.524,
+      "decisionRate": 0.303,
+      "capScale": 0.9,
+      "hardshipReview": 0.099
+    }
+  },
+  "with_move_rate": {
+    "+ move rate: range width": {
+      "droughtScale": 0.857,
+      "subsistence": 0.285,
+      "urbanMult": 0.605,
+      "movingCost": 0.896,
+      "shareFraction": 0.818,
+      "decisionRate": 0.865,
+      "capScale": 0.534,
+      "hardshipReview": 0.898
+    },
+    "+ move rate: truth inside": {
+      "droughtScale": 0.9,
+      "subsistence": 0.9,
+      "urbanMult": 0.875,
+      "movingCost": 0.9,
+      "shareFraction": 0.9,
+      "decisionRate": 0.925,
+      "capScale": 0.975,
+      "hardshipReview": 0.9
+    },
+    "+ move rate: correlation": {
+      "droughtScale": 0.507,
+      "subsistence": 0.954,
+      "urbanMult": 0.8,
+      "movingCost": 0.253,
+      "shareFraction": 0.585,
+      "decisionRate": 0.403,
+      "capScale": 0.904,
+      "hardshipReview": 0.182
+    }
+  },
+  "real_settings_within_bands": 0,
+  "real_closest_worst_gap": 1.9972119331359863,
+  "real_best_params": {
+    "droughtScale": 0.2951,
+    "subsistence": 1.9812,
+    "urbanMult": 0.9952,
+    "movingCost": 199.7484,
+    "shareFraction": 0.5972,
+    "decisionRate": 0.2956,
+    "capScale": 3.9967,
+    "hardshipReview": 1.0264
+  },
+  "fake_settings_within_bands_median": 75261
+}

@@ -98,6 +98,8 @@ export const DEFAULT_PARAMS = {
   distressShortfall: 0.5,    // modelParameters.distressShortfallFrac
   hardshipReview: 1,         // V4: chance of reviewing options is multiplied by this after a food-insecure year (I5)
   landTied: false,           // V6: farm entry costs belong to a region; education counts everywhere (I7)
+  startPop: "ghs",           // 1985 people per region: "ghs" (GHS-POP satellite estimate, as MATLAB) |
+                             // "census": the 1993 census taken back to 1985 (calibration/census)
   familyPlot: false,         // children inherit their mother's small-farm access, so a graduate who
                              // finds no town job can go back to the family farm (review D15)
 };
@@ -125,6 +127,7 @@ export const INTENDED = {
   expectDecay: 0.2,          // V5: a half-life of about 14 quarters, as intended (E010)
   landTied: true,            // V6
   capBase: "fixed",          // V7: town jobs don't grow with arrivals (D4)
+  startPop: "census",        // GHS-POP is up to 2x off the 1993 census in small regions
 };
 
 const START_YEAR = 1985;
@@ -313,12 +316,13 @@ export class Simulation {
   }
 
   createAgents() {
-    const totalPop = this.regions.reduce((a, r) => a + r.pop1985, 0);
+    const pop0 = (reg) => (this.p.startPop === "census" ? reg.pop1985Census : reg.pop1985);
+    const totalPop = this.regions.reduce((a, r) => a + pop0(r), 0);
     this.peoplePerAgent = totalPop / this.p.agentsStart;
     this.agents = [];
     this.nExpectedBase = [];
     for (let r = 0; r < this.R; r++) {
-      const n = Math.max(3, Math.round(this.regions[r].pop1985 / this.peoplePerAgent));
+      const n = Math.max(3, Math.round(pop0(this.regions[r]) / this.peoplePerAgent));
       for (let k = 0; k < n; k++) {
         // Madagascar 1985: very young population
         const age = Math.min(80, -Math.log(1 - this.rand() * 0.97) * 20);

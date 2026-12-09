@@ -46,7 +46,9 @@ DIALS, OUTPUTS = saved["dials"], saved["outputs"]
 dials = list(DIALS)
 lo = np.array([DIALS[d][0] for d in dials]); hi = np.array([DIALS[d][1] for d in dials])
 regions = [k for k in targets["urban_share_2018"] if not k.startswith("_")]
-OBSERVED = ["s_urban_" + r for r in regions] + (["s_pop_" + r for r in targets["population_share_2018"].get("_use", regions)] if "population_share_2018" in targets else []) + ["s_fi_ag"]   # what a census + survey shows
+MIG_OBS = (["s_move_rate"] + ["s_net_" + r for r in regions]) if "migration_2018" in targets else []   # census migration (v2)
+MIG_TARGET = ([targets["migration_2018"]["move_rate"]["target"]] + [targets["migration_2018"]["net_lifetime"][r] for r in regions]) if "migration_2018" in targets else []
+OBSERVED = ["s_urban_" + r for r in regions] + (["s_pop_" + r for r in targets["population_share_2018"].get("_use", regions)] if "population_share_2018" in targets else []) + ["s_fi_ag"] + MIG_OBS   # what a census + survey shows
 T = lambda a: torch.tensor(np.asarray(a), dtype=torch.float32, device=device)
 NAMES = {"droughtScale": "drought strength", "subsistence": "cost of living", "urbanMult": "town wage premium",
          "movingCost": "cost of moving", "shareFraction": "money sent home", "decisionRate": "how often people reconsider", "capScale": "number of town jobs", "hardshipReview": "hardship raises reviews"}
@@ -329,7 +331,7 @@ So we do a **posterior predictive check**: take settings from its cloud, push th
 """)
 
 code(r"""
-real_obs = np.array([targets["urban_share_2018"][r] for r in regions] + [targets["population_share_2018"][r] for r in (targets["population_share_2018"].get("_use", regions) if "population_share_2018" in targets else [])] + [targets["food_insecurity"]["target"]])
+real_obs = np.array([targets["urban_share_2018"][r] for r in regions] + [targets["population_share_2018"][r] for r in (targets["population_share_2018"].get("_use", regions) if "population_share_2018" in targets else [])] + [targets["food_insecurity"]["target"]] + MIG_TARGET)
 post = net_fake.sample(T(scale_obs(real_obs)), 4000)
 post_real = lo + post * (hi - lo)
 summary = pd.DataFrame({"5%": np.percentile(post_real, 5, 0), "median": np.median(post_real, 0), "95%": np.percentile(post_real, 95, 0),
@@ -344,10 +346,15 @@ ax.errorbar(real_obs[:R], np.median(pred[:, :R], 0),
             fmt="o", color="#4d9fd6", label="model at the network's settings (middle 90%)")
 for r, x, y in zip(regions, real_obs[:R], np.median(pred[:, :R], 0)):
     ax.annotate(r, (x, y), fontsize=7, xytext=(3, 2), textcoords="offset points")
-m = real_obs.max() * 1.15
+m = real_obs[:R].max() * 1.15
 ax.plot([0, m], [0, m], color="grey", ls="--"); ax.set_xlabel("census 2018 urban share"); ax.set_ylabel("model town-jobs share")
 ax.legend(fontsize=8); ax.set_title("Posterior predictive check"); plt.show()
-print(f"food insecurity: census {real_obs[-1]:.3f}, model at the network's settings {np.median(pred[:, -1]):.3f}")
+fi = OBSERVED.index("s_fi_ag")
+print(f"food insecurity: census {real_obs[fi]:.3f}, model at the network's settings {np.median(pred[:, fi]):.3f}")
+if MIG_OBS:
+    mv = OBSERVED.index("s_move_rate"); nets = [OBSERVED.index("s_net_" + r) for r in regions]
+    print(f"move rate: census {real_obs[mv]:.4f}, model {np.median(pred[:, mv]):.4f}")
+    print(f"net migration: correlation with census {np.corrcoef(real_obs[nets], np.median(pred[:, nets], 0))[0, 1]:+.2f}")
 gap = real_obs[:R] - np.median(pred[:, :R], 0)
 print("biggest misses (census minus model):", ", ".join(f"{regions[i]} {gap[i]:+.2f}" for i in np.argsort(-np.abs(gap))[:4]))
 """)

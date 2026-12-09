@@ -152,7 +152,9 @@ X_all = (runs[["p_" + d for d in dials]].values - lo) / (hi - lo)
 pred_te = emulate_scaled(X_all[te], emu, saved["y_mean"], saved["y_std"]).cpu().numpy()
 gap_te = runs[OUTPUTS].values[te] - pred_te
 regions = [k for k in targets["urban_share_2018"] if not k.startswith("_")]
-OBSERVED = ["s_urban_" + r for r in regions] + (["s_pop_" + r for r in targets["population_share_2018"].get("_use", regions)] if "population_share_2018" in targets else []) + ["s_fi_ag"]    # what a census + survey would show us
+MIG_OBS = (["s_move_rate"] + ["s_net_" + r for r in regions]) if "migration_2018" in targets else []   # census migration (v2)
+MIG_TARGET = ([targets["migration_2018"]["move_rate"]["target"]] + [targets["migration_2018"]["net_lifetime"][r] for r in regions]) if "migration_2018" in targets else []
+OBSERVED = ["s_urban_" + r for r in regions] + (["s_pop_" + r for r in targets["population_share_2018"].get("_use", regions)] if "population_share_2018" in targets else []) + ["s_fi_ag"] + MIG_OBS    # what a census + survey would show us
 obs_idx = [OUTPUTS.index(c) for c in OBSERVED]
 
 def tolerance_bands(gaps, cols, want=0.95):
@@ -351,7 +353,7 @@ The part 2 emulator doesn't predict move rate, so we train a slightly bigger one
 """)
 
 code(r"""
-OUTPUTS2 = OUTPUTS + ["s_move_rate"]
+OUTPUTS2 = OUTPUTS + [c for c in ["s_move_rate"] if c not in OUTPUTS]
 Y2 = runs[OUTPUTS2].values
 y2_mean, y2_std = Y2.mean(0), Y2.std(0) + 1e-6
 Ys2 = (Y2 - y2_mean) / y2_std
@@ -382,7 +384,7 @@ mv = OUTPUTS2.index("s_move_rate")
 r2_move = 1 - (gap2[:, mv] ** 2).mean() / runs["s_move_rate"].values[te].var()
 print(f"move rate: emulator R² on unseen runs {r2_move:.2f}")
 
-OBSERVED2 = OBSERVED + ["s_move_rate"]
+OBSERVED2 = OBSERVED + [c for c in ["s_move_rate"] if c not in OBSERVED]
 oi2 = [OUTPUTS2.index(c) for c in OBSERVED2]
 band2, _ = tolerance_bands(gap2, oi2)
 cloud_out2 = emulate_scaled(cloud01, emu2, y2_mean, y2_std)[:, oi2]
@@ -411,7 +413,7 @@ Finally, the same test on the **real** 2018 figures. For each hidden truth we ca
 """)
 
 code(r"""
-real_obs = np.array([targets["urban_share_2018"][r] for r in regions] + [targets["population_share_2018"][r] for r in (targets["population_share_2018"].get("_use", regions) if "population_share_2018" in targets else [])] + [targets["food_insecurity"]["target"]])
+real_obs = np.array([targets["urban_share_2018"][r] for r in regions] + [targets["population_share_2018"][r] for r in (targets["population_share_2018"].get("_use", regions) if "population_share_2018" in targets else [])] + [targets["food_insecurity"]["target"]] + MIG_TARGET)
 best01, _ = best_fit(real_obs)
 keep_real, closest_real = plausible(real_obs)
 n_real = int(((cloud_out - T(real_obs)).abs() / sg[oi]).max(1).values.le(1).sum())
@@ -424,7 +426,7 @@ print(f"  the closest misses its worst number by {closest_real:.1f}x the band")
 code(r"""
 pred_best = emulate_scaled(best01[None, :], emu, saved["y_mean"], saved["y_std"]).cpu().numpy()[0]
 z = (real_obs - pred_best[obs_idx]) / band[obs_idx]
-names = [c[2:].replace("urban_", "town: ").replace("pop_", "people: ").replace("fi_ag", "FOOD INSECURITY") for c in OBSERVED]
+names = [c[2:].replace("urban_", "town: ").replace("pop_", "people: ").replace("net_", "net moves in: ").replace("fi_ag", "FOOD INSECURITY") for c in OBSERVED]
 order = np.argsort(z)
 plt.figure(figsize=(7, max(6, len(z) * 0.2)))
 plt.barh(np.arange(len(z)), z[order], color=["#d9822b" if abs(v) > 1 else "#4d9fd6" for v in z[order]])

@@ -1,0 +1,1453 @@
+type,origin,destination,people
+lifetime,Analamanga,Analamanga,3038480
+lifetime,Analamanga,Vakinankaratra,28349
+lifetime,Analamanga,Itasy,28494
+lifetime,Analamanga,Bongolava,16151
+lifetime,Analamanga,Haute matsiatra,8849
+lifetime,Analamanga,Amoron'i mania,5738
+lifetime,Analamanga,Vatovavy Fitovinany,3361
+lifetime,Analamanga,Ihorombe,2420
+lifetime,Analamanga,Atsimo-Atsinana,1382
+lifetime,Analamanga,Atsinanana,26726
+lifetime,Analamanga,Analanjirofo,4328
+lifetime,Analamanga,Alaotra-Mangoro,35623
+lifetime,Analamanga,Boeny,20082
+lifetime,Analamanga,Sofia,8447
+lifetime,Analamanga,Betsiboka,8582
+lifetime,Analamanga,Melaky,1392
+lifetime,Analamanga,Atsimo-Andrefana,4886
+lifetime,Analamanga,Androy,564
+lifetime,Analamanga,Anosy,2699
+lifetime,Analamanga,Menabe,3790
+lifetime,Analamanga,Diana,9749
+lifetime,Analamanga,Sava,7032
+lifetime,Vakinankaratra,Analamanga,213163
+lifetime,Vakinankaratra,Vakinankaratra,2004427
+lifetime,Vakinankaratra,Itasy,28517
+lifetime,Vakinankaratra,Bongolava,24410
+lifetime,Vakinankaratra,Haute matsiatra,5711
+lifetime,Vakinankaratra,Amoron'i mania,8477
+lifetime,Vakinankaratra,Vatovavy Fitovinany,1285
+lifetime,Vakinankaratra,Ihorombe,2051
+lifetime,Vakinankaratra,Atsimo-Atsinana,559
+lifetime,Vakinankaratra,Atsinanana,10722
+lifetime,Vakinankaratra,Analanjirofo,1199
+lifetime,Vakinankaratra,Alaotra-Mangoro,14376
+lifetime,Vakinankaratra,Boeny,8834
+lifetime,Vakinankaratra,Sofia,2244
+lifetime,Vakinankaratra,Betsiboka,2218
+lifetime,Vakinankaratra,Melaky,429
+lifetime,Vakinankaratra,Atsimo-Andrefana,2172
+lifetime,Vakinankaratra,Androy,142
+lifetime,Vakinankaratra,Anosy,720
+lifetime,Vakinankaratra,Menabe,12220
+lifetime,Vakinankaratra,Diana,2644
+lifetime,Vakinankaratra,Sava,1445
+lifetime,Itasy,Analamanga,76268
+lifetime,Itasy,Vakinankaratra,8804
+lifetime,Itasy,Itasy,815301
+lifetime,Itasy,Bongolava,34875
+lifetime,Itasy,Haute matsiatra,600
+lifetime,Itasy,Amoron'i mania,1115
+lifetime,Itasy,Vatovavy Fitovinany,160
+lifetime,Itasy,Ihorombe,251
+lifetime,Itasy,Atsimo-Atsinana,68
+lifetime,Itasy,Atsinanana,1636
+lifetime,Itasy,Analanjirofo,257
+lifetime,Itasy,Alaotra-Mangoro,2074
+lifetime,Itasy,Boeny,2279
+lifetime,Itasy,Sofia,763
+lifetime,Itasy,Betsiboka,1056
+lifetime,Itasy,Melaky,221
+lifetime,Itasy,Atsimo-Andrefana,342
+lifetime,Itasy,Androy,118
+lifetime,Itasy,Anosy,96
+lifetime,Itasy,Menabe,521
+lifetime,Itasy,Diana,418
+lifetime,Itasy,Sava,204
+lifetime,Bongolava,Analamanga,14429
+lifetime,Bongolava,Vakinankaratra,2181
+lifetime,Bongolava,Itasy,13918
+lifetime,Bongolava,Bongolava,556651
+lifetime,Bongolava,Haute matsiatra,598
+lifetime,Bongolava,Amoron'i mania,1907
+lifetime,Bongolava,Vatovavy Fitovinany,254
+lifetime,Bongolava,Ihorombe,227
+lifetime,Bongolava,Atsimo-Atsinana,123
+lifetime,Bongolava,Atsinanana,527
+lifetime,Bongolava,Analanjirofo,114
+lifetime,Bongolava,Alaotra-Mangoro,684
+lifetime,Bongolava,Boeny,1358
+lifetime,Bongolava,Sofia,280
+lifetime,Bongolava,Betsiboka,1014
+lifetime,Bongolava,Melaky,895
+lifetime,Bongolava,Atsimo-Andrefana,227
+lifetime,Bongolava,Androy,238
+lifetime,Bongolava,Anosy,88
+lifetime,Bongolava,Menabe,502
+lifetime,Bongolava,Diana,202
+lifetime,Bongolava,Sava,166
+lifetime,Haute matsiatra,Analamanga,40809
+lifetime,Haute matsiatra,Vakinankaratra,5609
+lifetime,Haute matsiatra,Itasy,1388
+lifetime,Haute matsiatra,Bongolava,4161
+lifetime,Haute matsiatra,Haute matsiatra,1375102
+lifetime,Haute matsiatra,Amoron'i mania,8316
+lifetime,Haute matsiatra,Vatovavy Fitovinany,9671
+lifetime,Haute matsiatra,Ihorombe,28834
+lifetime,Haute matsiatra,Atsimo-Atsinana,1940
+lifetime,Haute matsiatra,Atsinanana,4676
+lifetime,Haute matsiatra,Analanjirofo,634
+lifetime,Haute matsiatra,Alaotra-Mangoro,1834
+lifetime,Haute matsiatra,Boeny,7079
+lifetime,Haute matsiatra,Sofia,899
+lifetime,Haute matsiatra,Betsiboka,1480
+lifetime,Haute matsiatra,Melaky,425
+lifetime,Haute matsiatra,Atsimo-Andrefana,9098
+lifetime,Haute matsiatra,Androy,508
+lifetime,Haute matsiatra,Anosy,2286
+lifetime,Haute matsiatra,Menabe,2613
+lifetime,Haute matsiatra,Diana,3252
+lifetime,Haute matsiatra,Sava,832
+lifetime,Amoron'i mania,Analamanga,40805
+lifetime,Amoron'i mania,Vakinankaratra,14389
+lifetime,Amoron'i mania,Itasy,5411
+lifetime,Amoron'i mania,Bongolava,21322
+lifetime,Amoron'i mania,Haute matsiatra,16801
+lifetime,Amoron'i mania,Amoron'i mania,801128
+lifetime,Amoron'i mania,Vatovavy Fitovinany,3682
+lifetime,Amoron'i mania,Ihorombe,3137
+lifetime,Amoron'i mania,Atsimo-Atsinana,746
+lifetime,Amoron'i mania,Atsinanana,4188
+lifetime,Amoron'i mania,Analanjirofo,3200
+lifetime,Amoron'i mania,Alaotra-Mangoro,3318
+lifetime,Amoron'i mania,Boeny,11620
+lifetime,Amoron'i mania,Sofia,2348
+lifetime,Amoron'i mania,Betsiboka,3923
+lifetime,Amoron'i mania,Melaky,1066
+lifetime,Amoron'i mania,Atsimo-Andrefana,2657
+lifetime,Amoron'i mania,Androy,168
+lifetime,Amoron'i mania,Anosy,546
+lifetime,Amoron'i mania,Menabe,5466
+lifetime,Amoron'i mania,Diana,3011
+lifetime,Amoron'i mania,Sava,2913
+lifetime,Vatovavy Fitovinany,Analamanga,21263
+lifetime,Vatovavy Fitovinany,Vakinankaratra,1418
+lifetime,Vatovavy Fitovinany,Itasy,386
+lifetime,Vatovavy Fitovinany,Bongolava,2591
+lifetime,Vatovavy Fitovinany,Haute matsiatra,10960
+lifetime,Vatovavy Fitovinany,Amoron'i mania,2436
+lifetime,Vatovavy Fitovinany,Vatovavy Fitovinany,1409176
+lifetime,Vatovavy Fitovinany,Ihorombe,5314
+lifetime,Vatovavy Fitovinany,Atsimo-Atsinana,3918
+lifetime,Vatovavy Fitovinany,Atsinanana,7901
+lifetime,Vatovavy Fitovinany,Analanjirofo,1777
+lifetime,Vatovavy Fitovinany,Alaotra-Mangoro,1313
+lifetime,Vatovavy Fitovinany,Boeny,9884
+lifetime,Vatovavy Fitovinany,Sofia,1144
+lifetime,Vatovavy Fitovinany,Betsiboka,1588
+lifetime,Vatovavy Fitovinany,Melaky,1863
+lifetime,Vatovavy Fitovinany,Atsimo-Andrefana,2353
+lifetime,Vatovavy Fitovinany,Androy,143
+lifetime,Vatovavy Fitovinany,Anosy,727
+lifetime,Vatovavy Fitovinany,Menabe,2939
+lifetime,Vatovavy Fitovinany,Diana,3249
+lifetime,Vatovavy Fitovinany,Sava,824
+lifetime,Ihorombe,Analamanga,2493
+lifetime,Ihorombe,Vakinankaratra,394
+lifetime,Ihorombe,Itasy,67
+lifetime,Ihorombe,Bongolava,595
+lifetime,Ihorombe,Haute matsiatra,5131
+lifetime,Ihorombe,Amoron'i mania,494
+lifetime,Ihorombe,Vatovavy Fitovinany,579
+lifetime,Ihorombe,Ihorombe,342343
+lifetime,Ihorombe,Atsimo-Atsinana,1112
+lifetime,Ihorombe,Atsinanana,342
+lifetime,Ihorombe,Analanjirofo,31
+lifetime,Ihorombe,Alaotra-Mangoro,118
+lifetime,Ihorombe,Boeny,525
+lifetime,Ihorombe,Sofia,190
+lifetime,Ihorombe,Betsiboka,244
+lifetime,Ihorombe,Melaky,247
+lifetime,Ihorombe,Atsimo-Andrefana,2389
+lifetime,Ihorombe,Androy,182
+lifetime,Ihorombe,Anosy,1203
+lifetime,Ihorombe,Menabe,312
+lifetime,Ihorombe,Diana,213
+lifetime,Ihorombe,Sava,57
+lifetime,Atsimo-Atsinana,Analamanga,7842
+lifetime,Atsimo-Atsinana,Vakinankaratra,479
+lifetime,Atsimo-Atsinana,Itasy,132
+lifetime,Atsimo-Atsinana,Bongolava,1060
+lifetime,Atsimo-Atsinana,Haute matsiatra,3841
+lifetime,Atsimo-Atsinana,Amoron'i mania,438
+lifetime,Atsimo-Atsinana,Vatovavy Fitovinany,5769
+lifetime,Atsimo-Atsinana,Ihorombe,5770
+lifetime,Atsimo-Atsinana,Atsimo-Atsinana,1014504
+lifetime,Atsimo-Atsinana,Atsinanana,8134
+lifetime,Atsimo-Atsinana,Analanjirofo,349
+lifetime,Atsimo-Atsinana,Alaotra-Mangoro,620
+lifetime,Atsimo-Atsinana,Boeny,10874
+lifetime,Atsimo-Atsinana,Sofia,1002
+lifetime,Atsimo-Atsinana,Betsiboka,1117
+lifetime,Atsimo-Atsinana,Melaky,928
+lifetime,Atsimo-Atsinana,Atsimo-Andrefana,2439
+lifetime,Atsimo-Atsinana,Androy,324
+lifetime,Atsimo-Atsinana,Anosy,1953
+lifetime,Atsimo-Atsinana,Menabe,2146
+lifetime,Atsimo-Atsinana,Diana,8452
+lifetime,Atsimo-Atsinana,Sava,1287
+lifetime,Atsinanana,Analamanga,23811
+lifetime,Atsinanana,Vakinankaratra,1761
+lifetime,Atsinanana,Itasy,445
+lifetime,Atsinanana,Bongolava,436
+lifetime,Atsinanana,Haute matsiatra,1330
+lifetime,Atsinanana,Amoron'i mania,648
+lifetime,Atsinanana,Vatovavy Fitovinany,2480
+lifetime,Atsinanana,Ihorombe,301
+lifetime,Atsinanana,Atsimo-Atsinana,830
+lifetime,Atsinanana,Atsinanana,1328108
+lifetime,Atsinanana,Analanjirofo,13262
+lifetime,Atsinanana,Alaotra-Mangoro,7928
+lifetime,Atsinanana,Boeny,2705
+lifetime,Atsinanana,Sofia,585
+lifetime,Atsinanana,Betsiboka,693
+lifetime,Atsinanana,Melaky,132
+lifetime,Atsinanana,Atsimo-Andrefana,747
+lifetime,Atsinanana,Androy,155
+lifetime,Atsinanana,Anosy,534
+lifetime,Atsinanana,Menabe,342
+lifetime,Atsinanana,Diana,2028
+lifetime,Atsinanana,Sava,1306
+lifetime,Analanjirofo,Analamanga,5374
+lifetime,Analanjirofo,Vakinankaratra,257
+lifetime,Analanjirofo,Itasy,120
+lifetime,Analanjirofo,Bongolava,177
+lifetime,Analanjirofo,Haute matsiatra,792
+lifetime,Analanjirofo,Amoron'i mania,225
+lifetime,Analanjirofo,Vatovavy Fitovinany,261
+lifetime,Analanjirofo,Ihorombe,121
+lifetime,Analanjirofo,Atsimo-Atsinana,94
+lifetime,Analanjirofo,Atsinanana,50228
+lifetime,Analanjirofo,Analanjirofo,1112511
+lifetime,Analanjirofo,Alaotra-Mangoro,2554
+lifetime,Analanjirofo,Boeny,1266
+lifetime,Analanjirofo,Sofia,2325
+lifetime,Analanjirofo,Betsiboka,255
+lifetime,Analanjirofo,Melaky,116
+lifetime,Analanjirofo,Atsimo-Andrefana,329
+lifetime,Analanjirofo,Androy,68
+lifetime,Analanjirofo,Anosy,89
+lifetime,Analanjirofo,Menabe,81
+lifetime,Analanjirofo,Diana,2558
+lifetime,Analanjirofo,Sava,7583
+lifetime,Alaotra-Mangoro,Analamanga,46372
+lifetime,Alaotra-Mangoro,Vakinankaratra,2589
+lifetime,Alaotra-Mangoro,Itasy,1123
+lifetime,Alaotra-Mangoro,Bongolava,854
+lifetime,Alaotra-Mangoro,Haute matsiatra,976
+lifetime,Alaotra-Mangoro,Amoron'i mania,681
+lifetime,Alaotra-Mangoro,Vatovavy Fitovinany,427
+lifetime,Alaotra-Mangoro,Ihorombe,234
+lifetime,Alaotra-Mangoro,Atsimo-Atsinana,256
+lifetime,Alaotra-Mangoro,Atsinanana,16652
+lifetime,Alaotra-Mangoro,Analanjirofo,2169
+lifetime,Alaotra-Mangoro,Alaotra-Mangoro,1171379
+lifetime,Alaotra-Mangoro,Boeny,2336
+lifetime,Alaotra-Mangoro,Sofia,1141
+lifetime,Alaotra-Mangoro,Betsiboka,5332
+lifetime,Alaotra-Mangoro,Melaky,171
+lifetime,Alaotra-Mangoro,Atsimo-Andrefana,544
+lifetime,Alaotra-Mangoro,Androy,138
+lifetime,Alaotra-Mangoro,Anosy,254
+lifetime,Alaotra-Mangoro,Menabe,515
+lifetime,Alaotra-Mangoro,Diana,776
+lifetime,Alaotra-Mangoro,Sava,543
+lifetime,Boeny,Analamanga,17483
+lifetime,Boeny,Vakinankaratra,1529
+lifetime,Boeny,Itasy,569
+lifetime,Boeny,Bongolava,573
+lifetime,Boeny,Haute matsiatra,1555
+lifetime,Boeny,Amoron'i mania,1001
+lifetime,Boeny,Vatovavy Fitovinany,695
+lifetime,Boeny,Ihorombe,415
+lifetime,Boeny,Atsimo-Atsinana,705
+lifetime,Boeny,Atsinanana,2516
+lifetime,Boeny,Analanjirofo,388
+lifetime,Boeny,Alaotra-Mangoro,971
+lifetime,Boeny,Boeny,777452
+lifetime,Boeny,Sofia,8574
+lifetime,Boeny,Betsiboka,5616
+lifetime,Boeny,Melaky,2122
+lifetime,Boeny,Atsimo-Andrefana,1044
+lifetime,Boeny,Androy,646
+lifetime,Boeny,Anosy,433
+lifetime,Boeny,Menabe,2733
+lifetime,Boeny,Diana,5642
+lifetime,Boeny,Sava,829
+lifetime,Sofia,Analamanga,6802
+lifetime,Sofia,Vakinankaratra,376
+lifetime,Sofia,Itasy,130
+lifetime,Sofia,Bongolava,216
+lifetime,Sofia,Haute matsiatra,599
+lifetime,Sofia,Amoron'i mania,378
+lifetime,Sofia,Vatovavy Fitovinany,184
+lifetime,Sofia,Ihorombe,492
+lifetime,Sofia,Atsimo-Atsinana,289
+lifetime,Sofia,Atsinanana,1270
+lifetime,Sofia,Analanjirofo,4426
+lifetime,Sofia,Alaotra-Mangoro,735
+lifetime,Sofia,Boeny,24273
+lifetime,Sofia,Sofia,1460215
+lifetime,Sofia,Betsiboka,1788
+lifetime,Sofia,Melaky,784
+lifetime,Sofia,Atsimo-Andrefana,454
+lifetime,Sofia,Androy,100
+lifetime,Sofia,Anosy,106
+lifetime,Sofia,Menabe,259
+lifetime,Sofia,Diana,29293
+lifetime,Sofia,Sava,8617
+lifetime,Betsiboka,Analamanga,4473
+lifetime,Betsiboka,Vakinankaratra,283
+lifetime,Betsiboka,Itasy,149
+lifetime,Betsiboka,Bongolava,302
+lifetime,Betsiboka,Haute matsiatra,183
+lifetime,Betsiboka,Amoron'i mania,343
+lifetime,Betsiboka,Vatovavy Fitovinany,122
+lifetime,Betsiboka,Ihorombe,65
+lifetime,Betsiboka,Atsimo-Atsinana,96
+lifetime,Betsiboka,Atsinanana,269
+lifetime,Betsiboka,Analanjirofo,68
+lifetime,Betsiboka,Alaotra-Mangoro,2361
+lifetime,Betsiboka,Boeny,6897
+lifetime,Betsiboka,Sofia,1128
+lifetime,Betsiboka,Betsiboka,352088
+lifetime,Betsiboka,Melaky,250
+lifetime,Betsiboka,Atsimo-Andrefana,98
+lifetime,Betsiboka,Androy,135
+lifetime,Betsiboka,Anosy,125
+lifetime,Betsiboka,Menabe,90
+lifetime,Betsiboka,Diana,306
+lifetime,Betsiboka,Sava,75
+lifetime,Melaky,Analamanga,1981
+lifetime,Melaky,Vakinankaratra,177
+lifetime,Melaky,Itasy,116
+lifetime,Melaky,Bongolava,992
+lifetime,Melaky,Haute matsiatra,224
+lifetime,Melaky,Amoron'i mania,180
+lifetime,Melaky,Vatovavy Fitovinany,117
+lifetime,Melaky,Ihorombe,309
+lifetime,Melaky,Atsimo-Atsinana,182
+lifetime,Melaky,Atsinanana,199
+lifetime,Melaky,Analanjirofo,23
+lifetime,Melaky,Alaotra-Mangoro,124
+lifetime,Melaky,Boeny,3524
+lifetime,Melaky,Sofia,402
+lifetime,Melaky,Betsiboka,502
+lifetime,Melaky,Melaky,293065
+lifetime,Melaky,Atsimo-Andrefana,300
+lifetime,Melaky,Androy,96
+lifetime,Melaky,Anosy,121
+lifetime,Melaky,Menabe,1242
+lifetime,Melaky,Diana,390
+lifetime,Melaky,Sava,62
+lifetime,Atsimo-Andrefana,Analamanga,17648
+lifetime,Atsimo-Andrefana,Vakinankaratra,1466
+lifetime,Atsimo-Andrefana,Itasy,435
+lifetime,Atsimo-Andrefana,Bongolava,726
+lifetime,Atsimo-Andrefana,Haute matsiatra,4002
+lifetime,Atsimo-Andrefana,Amoron'i mania,989
+lifetime,Atsimo-Andrefana,Vatovavy Fitovinany,791
+lifetime,Atsimo-Andrefana,Ihorombe,7851
+lifetime,Atsimo-Andrefana,Atsimo-Atsinana,1168
+lifetime,Atsimo-Andrefana,Atsinanana,2833
+lifetime,Atsimo-Andrefana,Analanjirofo,196
+lifetime,Atsimo-Andrefana,Alaotra-Mangoro,818
+lifetime,Atsimo-Andrefana,Boeny,7082
+lifetime,Atsimo-Andrefana,Sofia,1105
+lifetime,Atsimo-Andrefana,Betsiboka,508
+lifetime,Atsimo-Andrefana,Melaky,883
+lifetime,Atsimo-Andrefana,Atsimo-Andrefana,1727555
+lifetime,Atsimo-Andrefana,Androy,3850
+lifetime,Atsimo-Andrefana,Anosy,3259
+lifetime,Atsimo-Andrefana,Menabe,11101
+lifetime,Atsimo-Andrefana,Diana,9176
+lifetime,Atsimo-Andrefana,Sava,557
+lifetime,Androy,Analamanga,4140
+lifetime,Androy,Vakinankaratra,740
+lifetime,Androy,Itasy,1071
+lifetime,Androy,Bongolava,2973
+lifetime,Androy,Haute matsiatra,2568
+lifetime,Androy,Amoron'i mania,446
+lifetime,Androy,Vatovavy Fitovinany,250
+lifetime,Androy,Ihorombe,8835
+lifetime,Androy,Atsimo-Atsinana,758
+lifetime,Androy,Atsinanana,2489
+lifetime,Androy,Analanjirofo,129
+lifetime,Androy,Alaotra-Mangoro,1296
+lifetime,Androy,Boeny,17922
+lifetime,Androy,Sofia,1648
+lifetime,Androy,Betsiboka,3676
+lifetime,Androy,Melaky,984
+lifetime,Androy,Atsimo-Andrefana,22661
+lifetime,Androy,Androy,888831
+lifetime,Androy,Anosy,10420
+lifetime,Androy,Menabe,3048
+lifetime,Androy,Diana,6770
+lifetime,Androy,Sava,121
+lifetime,Anosy,Analamanga,6009
+lifetime,Anosy,Vakinankaratra,617
+lifetime,Anosy,Itasy,205
+lifetime,Anosy,Bongolava,331
+lifetime,Anosy,Haute matsiatra,2221
+lifetime,Anosy,Amoron'i mania,245
+lifetime,Anosy,Vatovavy Fitovinany,369
+lifetime,Anosy,Ihorombe,7312
+lifetime,Anosy,Atsimo-Atsinana,765
+lifetime,Anosy,Atsinanana,1212
+lifetime,Anosy,Analanjirofo,164
+lifetime,Anosy,Alaotra-Mangoro,527
+lifetime,Anosy,Boeny,3304
+lifetime,Anosy,Sofia,453
+lifetime,Anosy,Betsiboka,811
+lifetime,Anosy,Melaky,170
+lifetime,Anosy,Atsimo-Andrefana,9983
+lifetime,Anosy,Androy,3214
+lifetime,Anosy,Anosy,782454
+lifetime,Anosy,Menabe,811
+lifetime,Anosy,Diana,2379
+lifetime,Anosy,Sava,169
+lifetime,Menabe,Analamanga,6977
+lifetime,Menabe,Vakinankaratra,2493
+lifetime,Menabe,Itasy,288
+lifetime,Menabe,Bongolava,1358
+lifetime,Menabe,Haute matsiatra,1200
+lifetime,Menabe,Amoron'i mania,1330
+lifetime,Menabe,Vatovavy Fitovinany,443
+lifetime,Menabe,Ihorombe,559
+lifetime,Menabe,Atsimo-Atsinana,376
+lifetime,Menabe,Atsinanana,767
+lifetime,Menabe,Analanjirofo,130
+lifetime,Menabe,Alaotra-Mangoro,221
+lifetime,Menabe,Boeny,1784
+lifetime,Menabe,Sofia,394
+lifetime,Menabe,Betsiboka,290
+lifetime,Menabe,Melaky,2527
+lifetime,Menabe,Atsimo-Andrefana,6090
+lifetime,Menabe,Androy,266
+lifetime,Menabe,Anosy,478
+lifetime,Menabe,Menabe,641345
+lifetime,Menabe,Diana,742
+lifetime,Menabe,Sava,138
+lifetime,Diana,Analamanga,10388
+lifetime,Diana,Vakinankaratra,577
+lifetime,Diana,Itasy,142
+lifetime,Diana,Bongolava,144
+lifetime,Diana,Haute matsiatra,620
+lifetime,Diana,Amoron'i mania,217
+lifetime,Diana,Vatovavy Fitovinany,316
+lifetime,Diana,Ihorombe,273
+lifetime,Diana,Atsimo-Atsinana,328
+lifetime,Diana,Atsinanana,2322
+lifetime,Diana,Analanjirofo,555
+lifetime,Diana,Alaotra-Mangoro,496
+lifetime,Diana,Boeny,4715
+lifetime,Diana,Sofia,6375
+lifetime,Diana,Betsiboka,380
+lifetime,Diana,Melaky,177
+lifetime,Diana,Atsimo-Andrefana,822
+lifetime,Diana,Androy,304
+lifetime,Diana,Anosy,247
+lifetime,Diana,Menabe,256
+lifetime,Diana,Diana,767588
+lifetime,Diana,Sava,6916
+lifetime,Sava,Analamanga,9592
+lifetime,Sava,Vakinankaratra,296
+lifetime,Sava,Itasy,123
+lifetime,Sava,Bongolava,80
+lifetime,Sava,Haute matsiatra,495
+lifetime,Sava,Amoron'i mania,343
+lifetime,Sava,Vatovavy Fitovinany,206
+lifetime,Sava,Ihorombe,123
+lifetime,Sava,Atsimo-Atsinana,179
+lifetime,Sava,Atsinanana,3745
+lifetime,Sava,Analanjirofo,4063
+lifetime,Sava,Alaotra-Mangoro,468
+lifetime,Sava,Boeny,2124
+lifetime,Sava,Sofia,5873
+lifetime,Sava,Betsiboka,110
+lifetime,Sava,Melaky,83
+lifetime,Sava,Atsimo-Andrefana,282
+lifetime,Sava,Androy,37
+lifetime,Sava,Anosy,125
+lifetime,Sava,Menabe,83
+lifetime,Sava,Diana,30029
+lifetime,Sava,Sava,1081969
+earlier,Analamanga,Analamanga,784793
+earlier,Analamanga,Vakinankaratra,53874
+earlier,Analamanga,Itasy,47330
+earlier,Analamanga,Bongolava,30004
+earlier,Analamanga,Haute matsiatra,17283
+earlier,Analamanga,Amoron'i mania,13523
+earlier,Analamanga,Vatovavy Fitovinany,6118
+earlier,Analamanga,Ihorombe,3621
+earlier,Analamanga,Atsimo-Atsinana,2788
+earlier,Analamanga,Atsinanana,38598
+earlier,Analamanga,Analanjirofo,5366
+earlier,Analamanga,Alaotra-Mangoro,62193
+earlier,Analamanga,Boeny,31565
+earlier,Analamanga,Sofia,11079
+earlier,Analamanga,Betsiboka,14642
+earlier,Analamanga,Melaky,2149
+earlier,Analamanga,Atsimo-Andrefana,7489
+earlier,Analamanga,Androy,1625
+earlier,Analamanga,Anosy,4080
+earlier,Analamanga,Menabe,5923
+earlier,Analamanga,Diana,13718
+earlier,Analamanga,Sava,9067
+earlier,Vakinankaratra,Analamanga,287431
+earlier,Vakinankaratra,Vakinankaratra,202935
+earlier,Vakinankaratra,Itasy,58635
+earlier,Vakinankaratra,Bongolava,49776
+earlier,Vakinankaratra,Haute matsiatra,8145
+earlier,Vakinankaratra,Amoron'i mania,14626
+earlier,Vakinankaratra,Vatovavy Fitovinany,1984
+earlier,Vakinankaratra,Ihorombe,2657
+earlier,Vakinankaratra,Atsimo-Atsinana,703
+earlier,Vakinankaratra,Atsinanana,13244
+earlier,Vakinankaratra,Analanjirofo,1158
+earlier,Vakinankaratra,Alaotra-Mangoro,25420
+earlier,Vakinankaratra,Boeny,11908
+earlier,Vakinankaratra,Sofia,2419
+earlier,Vakinankaratra,Betsiboka,3150
+earlier,Vakinankaratra,Melaky,586
+earlier,Vakinankaratra,Atsimo-Andrefana,2701
+earlier,Vakinankaratra,Androy,333
+earlier,Vakinankaratra,Anosy,948
+earlier,Vakinankaratra,Menabe,18557
+earlier,Vakinankaratra,Diana,2671
+earlier,Vakinankaratra,Sava,1218
+earlier,Itasy,Analamanga,98100
+earlier,Itasy,Vakinankaratra,13497
+earlier,Itasy,Itasy,61264
+earlier,Itasy,Bongolava,66769
+earlier,Itasy,Haute matsiatra,996
+earlier,Itasy,Amoron'i mania,2153
+earlier,Itasy,Vatovavy Fitovinany,278
+earlier,Itasy,Ihorombe,290
+earlier,Itasy,Atsimo-Atsinana,86
+earlier,Itasy,Atsinanana,1591
+earlier,Itasy,Analanjirofo,208
+earlier,Itasy,Alaotra-Mangoro,3081
+earlier,Itasy,Boeny,2970
+earlier,Itasy,Sofia,800
+earlier,Itasy,Betsiboka,1846
+earlier,Itasy,Melaky,281
+earlier,Itasy,Atsimo-Andrefana,285
+earlier,Itasy,Androy,306
+earlier,Itasy,Anosy,126
+earlier,Itasy,Menabe,689
+earlier,Itasy,Diana,394
+earlier,Itasy,Sava,136
+earlier,Bongolava,Analamanga,21524
+earlier,Bongolava,Vakinankaratra,4280
+earlier,Bongolava,Itasy,19389
+earlier,Bongolava,Bongolava,24512
+earlier,Bongolava,Haute matsiatra,1033
+earlier,Bongolava,Amoron'i mania,5564
+earlier,Bongolava,Vatovavy Fitovinany,1043
+earlier,Bongolava,Ihorombe,273
+earlier,Bongolava,Atsimo-Atsinana,263
+earlier,Bongolava,Atsinanana,685
+earlier,Bongolava,Analanjirofo,145
+earlier,Bongolava,Alaotra-Mangoro,1376
+earlier,Bongolava,Boeny,1889
+earlier,Bongolava,Sofia,357
+earlier,Bongolava,Betsiboka,1594
+earlier,Bongolava,Melaky,1594
+earlier,Bongolava,Atsimo-Andrefana,397
+earlier,Bongolava,Androy,1129
+earlier,Bongolava,Anosy,165
+earlier,Bongolava,Menabe,922
+earlier,Bongolava,Diana,220
+earlier,Bongolava,Sava,156
+earlier,Haute matsiatra,Analamanga,56383
+earlier,Haute matsiatra,Vakinankaratra,8671
+earlier,Haute matsiatra,Itasy,2373
+earlier,Haute matsiatra,Bongolava,7447
+earlier,Haute matsiatra,Haute matsiatra,195920
+earlier,Haute matsiatra,Amoron'i mania,15474
+earlier,Haute matsiatra,Vatovavy Fitovinany,16669
+earlier,Haute matsiatra,Ihorombe,41625
+earlier,Haute matsiatra,Atsimo-Atsinana,3316
+earlier,Haute matsiatra,Atsinanana,5237
+earlier,Haute matsiatra,Analanjirofo,926
+earlier,Haute matsiatra,Alaotra-Mangoro,2935
+earlier,Haute matsiatra,Boeny,10709
+earlier,Haute matsiatra,Sofia,1231
+earlier,Haute matsiatra,Betsiboka,2459
+earlier,Haute matsiatra,Melaky,823
+earlier,Haute matsiatra,Atsimo-Andrefana,12558
+earlier,Haute matsiatra,Androy,1298
+earlier,Haute matsiatra,Anosy,3961
+earlier,Haute matsiatra,Menabe,4155
+earlier,Haute matsiatra,Diana,4120
+earlier,Haute matsiatra,Sava,988
+earlier,Amoron'i mania,Analamanga,54903
+earlier,Amoron'i mania,Vakinankaratra,24425
+earlier,Amoron'i mania,Itasy,11879
+earlier,Amoron'i mania,Bongolava,44796
+earlier,Amoron'i mania,Haute matsiatra,25209
+earlier,Amoron'i mania,Amoron'i mania,61684
+earlier,Amoron'i mania,Vatovavy Fitovinany,5519
+earlier,Amoron'i mania,Ihorombe,4063
+earlier,Amoron'i mania,Atsimo-Atsinana,994
+earlier,Amoron'i mania,Atsinanana,5527
+earlier,Amoron'i mania,Analanjirofo,3643
+earlier,Amoron'i mania,Alaotra-Mangoro,5300
+earlier,Amoron'i mania,Boeny,15320
+earlier,Amoron'i mania,Sofia,3294
+earlier,Amoron'i mania,Betsiboka,5615
+earlier,Amoron'i mania,Melaky,1591
+earlier,Amoron'i mania,Atsimo-Andrefana,3345
+earlier,Amoron'i mania,Androy,279
+earlier,Amoron'i mania,Anosy,734
+earlier,Amoron'i mania,Menabe,7883
+earlier,Amoron'i mania,Diana,3142
+earlier,Amoron'i mania,Sava,3010
+earlier,Vatovavy Fitovinany,Analamanga,27181
+earlier,Vatovavy Fitovinany,Vakinankaratra,2466
+earlier,Vatovavy Fitovinany,Itasy,619
+earlier,Vatovavy Fitovinany,Bongolava,5709
+earlier,Vatovavy Fitovinany,Haute matsiatra,18050
+earlier,Vatovavy Fitovinany,Amoron'i mania,4881
+earlier,Vatovavy Fitovinany,Vatovavy Fitovinany,59208
+earlier,Vatovavy Fitovinany,Ihorombe,7466
+earlier,Vatovavy Fitovinany,Atsimo-Atsinana,6699
+earlier,Vatovavy Fitovinany,Atsinanana,11722
+earlier,Vatovavy Fitovinany,Analanjirofo,1463
+earlier,Vatovavy Fitovinany,Alaotra-Mangoro,1737
+earlier,Vatovavy Fitovinany,Boeny,15172
+earlier,Vatovavy Fitovinany,Sofia,1136
+earlier,Vatovavy Fitovinany,Betsiboka,2858
+earlier,Vatovavy Fitovinany,Melaky,4191
+earlier,Vatovavy Fitovinany,Atsimo-Andrefana,3182
+earlier,Vatovavy Fitovinany,Androy,251
+earlier,Vatovavy Fitovinany,Anosy,1004
+earlier,Vatovavy Fitovinany,Menabe,5248
+earlier,Vatovavy Fitovinany,Diana,4113
+earlier,Vatovavy Fitovinany,Sava,1024
+earlier,Ihorombe,Analamanga,3430
+earlier,Ihorombe,Vakinankaratra,872
+earlier,Ihorombe,Itasy,162
+earlier,Ihorombe,Bongolava,804
+earlier,Ihorombe,Haute matsiatra,8501
+earlier,Ihorombe,Amoron'i mania,1311
+earlier,Ihorombe,Vatovavy Fitovinany,1363
+earlier,Ihorombe,Ihorombe,19698
+earlier,Ihorombe,Atsimo-Atsinana,2026
+earlier,Ihorombe,Atsinanana,517
+earlier,Ihorombe,Analanjirofo,53
+earlier,Ihorombe,Alaotra-Mangoro,234
+earlier,Ihorombe,Boeny,785
+earlier,Ihorombe,Sofia,125
+earlier,Ihorombe,Betsiboka,253
+earlier,Ihorombe,Melaky,641
+earlier,Ihorombe,Atsimo-Andrefana,4419
+earlier,Ihorombe,Androy,1502
+earlier,Ihorombe,Anosy,2434
+earlier,Ihorombe,Menabe,572
+earlier,Ihorombe,Diana,327
+earlier,Ihorombe,Sava,57
+earlier,Atsimo-Atsinana,Analamanga,9532
+earlier,Atsimo-Atsinana,Vakinankaratra,707
+earlier,Atsimo-Atsinana,Itasy,246
+earlier,Atsimo-Atsinana,Bongolava,2480
+earlier,Atsimo-Atsinana,Haute matsiatra,5441
+earlier,Atsimo-Atsinana,Amoron'i mania,1033
+earlier,Atsimo-Atsinana,Vatovavy Fitovinany,10014
+earlier,Atsimo-Atsinana,Ihorombe,10478
+earlier,Atsimo-Atsinana,Atsimo-Atsinana,21161
+earlier,Atsimo-Atsinana,Atsinanana,12539
+earlier,Atsimo-Atsinana,Analanjirofo,465
+earlier,Atsimo-Atsinana,Alaotra-Mangoro,1052
+earlier,Atsimo-Atsinana,Boeny,19918
+earlier,Atsimo-Atsinana,Sofia,1831
+earlier,Atsimo-Atsinana,Betsiboka,2062
+earlier,Atsimo-Atsinana,Melaky,2523
+earlier,Atsimo-Atsinana,Atsimo-Andrefana,3522
+earlier,Atsimo-Atsinana,Androy,355
+earlier,Atsimo-Atsinana,Anosy,3354
+earlier,Atsimo-Atsinana,Menabe,4710
+earlier,Atsimo-Atsinana,Diana,12319
+earlier,Atsimo-Atsinana,Sava,2219
+earlier,Atsinanana,Analamanga,41030
+earlier,Atsinanana,Vakinankaratra,3208
+earlier,Atsinanana,Itasy,979
+earlier,Atsinanana,Bongolava,858
+earlier,Atsinanana,Haute matsiatra,2565
+earlier,Atsinanana,Amoron'i mania,1585
+earlier,Atsinanana,Vatovavy Fitovinany,4240
+earlier,Atsinanana,Ihorombe,526
+earlier,Atsinanana,Atsimo-Atsinana,2516
+earlier,Atsinanana,Atsinanana,130321
+earlier,Atsinanana,Analanjirofo,19077
+earlier,Atsinanana,Alaotra-Mangoro,14370
+earlier,Atsinanana,Boeny,4417
+earlier,Atsinanana,Sofia,1093
+earlier,Atsinanana,Betsiboka,1716
+earlier,Atsinanana,Melaky,195
+earlier,Atsinanana,Atsimo-Andrefana,1223
+earlier,Atsinanana,Androy,663
+earlier,Atsinanana,Anosy,1034
+earlier,Atsinanana,Menabe,555
+earlier,Atsinanana,Diana,3028
+earlier,Atsinanana,Sava,2054
+earlier,Analanjirofo,Analamanga,7112
+earlier,Analanjirofo,Vakinankaratra,435
+earlier,Analanjirofo,Itasy,190
+earlier,Analanjirofo,Bongolava,329
+earlier,Analanjirofo,Haute matsiatra,1042
+earlier,Analanjirofo,Amoron'i mania,875
+earlier,Analanjirofo,Vatovavy Fitovinany,321
+earlier,Analanjirofo,Ihorombe,105
+earlier,Analanjirofo,Atsimo-Atsinana,147
+earlier,Analanjirofo,Atsinanana,68502
+earlier,Analanjirofo,Analanjirofo,50734
+earlier,Analanjirofo,Alaotra-Mangoro,3824
+earlier,Analanjirofo,Boeny,1436
+earlier,Analanjirofo,Sofia,3929
+earlier,Analanjirofo,Betsiboka,467
+earlier,Analanjirofo,Melaky,146
+earlier,Analanjirofo,Atsimo-Andrefana,402
+earlier,Analanjirofo,Androy,98
+earlier,Analanjirofo,Anosy,125
+earlier,Analanjirofo,Menabe,113
+earlier,Analanjirofo,Diana,3537
+earlier,Analanjirofo,Sava,12079
+earlier,Alaotra-Mangoro,Analamanga,67738
+earlier,Alaotra-Mangoro,Vakinankaratra,4352
+earlier,Alaotra-Mangoro,Itasy,2120
+earlier,Alaotra-Mangoro,Bongolava,1505
+earlier,Alaotra-Mangoro,Haute matsiatra,1393
+earlier,Alaotra-Mangoro,Amoron'i mania,1493
+earlier,Alaotra-Mangoro,Vatovavy Fitovinany,692
+earlier,Alaotra-Mangoro,Ihorombe,333
+earlier,Alaotra-Mangoro,Atsimo-Atsinana,371
+earlier,Alaotra-Mangoro,Atsinanana,23833
+earlier,Alaotra-Mangoro,Analanjirofo,2977
+earlier,Alaotra-Mangoro,Alaotra-Mangoro,95876
+earlier,Alaotra-Mangoro,Boeny,3242
+earlier,Alaotra-Mangoro,Sofia,1660
+earlier,Alaotra-Mangoro,Betsiboka,10154
+earlier,Alaotra-Mangoro,Melaky,262
+earlier,Alaotra-Mangoro,Atsimo-Andrefana,567
+earlier,Alaotra-Mangoro,Androy,428
+earlier,Alaotra-Mangoro,Anosy,367
+earlier,Alaotra-Mangoro,Menabe,725
+earlier,Alaotra-Mangoro,Diana,955
+earlier,Alaotra-Mangoro,Sava,635
+earlier,Boeny,Analamanga,31692
+earlier,Boeny,Vakinankaratra,3142
+earlier,Boeny,Itasy,1887
+earlier,Boeny,Bongolava,1095
+earlier,Boeny,Haute matsiatra,3394
+earlier,Boeny,Amoron'i mania,3345
+earlier,Boeny,Vatovavy Fitovinany,1529
+earlier,Boeny,Ihorombe,726
+earlier,Boeny,Atsimo-Atsinana,2112
+earlier,Boeny,Atsinanana,4176
+earlier,Boeny,Analanjirofo,515
+earlier,Boeny,Alaotra-Mangoro,2046
+earlier,Boeny,Boeny,102971
+earlier,Boeny,Sofia,14478
+earlier,Boeny,Betsiboka,8748
+earlier,Boeny,Melaky,4514
+earlier,Boeny,Atsimo-Andrefana,1768
+earlier,Boeny,Androy,3721
+earlier,Boeny,Anosy,1179
+earlier,Boeny,Menabe,2500
+earlier,Boeny,Diana,8432
+earlier,Boeny,Sava,1273
+earlier,Sofia,Analamanga,8409
+earlier,Sofia,Vakinankaratra,555
+earlier,Sofia,Itasy,252
+earlier,Sofia,Bongolava,245
+earlier,Sofia,Haute matsiatra,812
+earlier,Sofia,Amoron'i mania,1117
+earlier,Sofia,Vatovavy Fitovinany,340
+earlier,Sofia,Ihorombe,362
+earlier,Sofia,Atsimo-Atsinana,615
+earlier,Sofia,Atsinanana,1506
+earlier,Sofia,Analanjirofo,6029
+earlier,Sofia,Alaotra-Mangoro,1264
+earlier,Sofia,Boeny,36395
+earlier,Sofia,Sofia,110052
+earlier,Sofia,Betsiboka,2484
+earlier,Sofia,Melaky,1165
+earlier,Sofia,Atsimo-Andrefana,499
+earlier,Sofia,Androy,468
+earlier,Sofia,Anosy,241
+earlier,Sofia,Menabe,423
+earlier,Sofia,Diana,40893
+earlier,Sofia,Sava,14669
+earlier,Betsiboka,Analamanga,6925
+earlier,Betsiboka,Vakinankaratra,703
+earlier,Betsiboka,Itasy,491
+earlier,Betsiboka,Bongolava,845
+earlier,Betsiboka,Haute matsiatra,386
+earlier,Betsiboka,Amoron'i mania,1198
+earlier,Betsiboka,Vatovavy Fitovinany,274
+earlier,Betsiboka,Ihorombe,64
+earlier,Betsiboka,Atsimo-Atsinana,160
+earlier,Betsiboka,Atsinanana,357
+earlier,Betsiboka,Analanjirofo,93
+earlier,Betsiboka,Alaotra-Mangoro,4292
+earlier,Betsiboka,Boeny,10749
+earlier,Betsiboka,Sofia,1928
+earlier,Betsiboka,Betsiboka,17231
+earlier,Betsiboka,Melaky,279
+earlier,Betsiboka,Atsimo-Andrefana,235
+earlier,Betsiboka,Androy,550
+earlier,Betsiboka,Anosy,179
+earlier,Betsiboka,Menabe,189
+earlier,Betsiboka,Diana,366
+earlier,Betsiboka,Sava,116
+earlier,Melaky,Analamanga,2743
+earlier,Melaky,Vakinankaratra,353
+earlier,Melaky,Itasy,196
+earlier,Melaky,Bongolava,1684
+earlier,Melaky,Haute matsiatra,384
+earlier,Melaky,Amoron'i mania,617
+earlier,Melaky,Vatovavy Fitovinany,482
+earlier,Melaky,Ihorombe,373
+earlier,Melaky,Atsimo-Atsinana,407
+earlier,Melaky,Atsinanana,219
+earlier,Melaky,Analanjirofo,26
+earlier,Melaky,Alaotra-Mangoro,221
+earlier,Melaky,Boeny,5675
+earlier,Melaky,Sofia,694
+earlier,Melaky,Betsiboka,869
+earlier,Melaky,Melaky,15452
+earlier,Melaky,Atsimo-Andrefana,447
+earlier,Melaky,Androy,428
+earlier,Melaky,Anosy,325
+earlier,Melaky,Menabe,2173
+earlier,Melaky,Diana,428
+earlier,Melaky,Sava,80
+earlier,Atsimo-Andrefana,Analamanga,24198
+earlier,Atsimo-Andrefana,Vakinankaratra,2397
+earlier,Atsimo-Andrefana,Itasy,753
+earlier,Atsimo-Andrefana,Bongolava,1264
+earlier,Atsimo-Andrefana,Haute matsiatra,6956
+earlier,Atsimo-Andrefana,Amoron'i mania,2010
+earlier,Atsimo-Andrefana,Vatovavy Fitovinany,1627
+earlier,Atsimo-Andrefana,Ihorombe,11261
+earlier,Atsimo-Andrefana,Atsimo-Atsinana,1384
+earlier,Atsimo-Andrefana,Atsinanana,4085
+earlier,Atsimo-Andrefana,Analanjirofo,346
+earlier,Atsimo-Andrefana,Alaotra-Mangoro,1328
+earlier,Atsimo-Andrefana,Boeny,9882
+earlier,Atsimo-Andrefana,Sofia,1430
+earlier,Atsimo-Andrefana,Betsiboka,700
+earlier,Atsimo-Andrefana,Melaky,1635
+earlier,Atsimo-Andrefana,Atsimo-Andrefana,178478
+earlier,Atsimo-Andrefana,Androy,8108
+earlier,Atsimo-Andrefana,Anosy,5302
+earlier,Atsimo-Andrefana,Menabe,16734
+earlier,Atsimo-Andrefana,Diana,11959
+earlier,Atsimo-Andrefana,Sava,704
+earlier,Androy,Analamanga,5009
+earlier,Androy,Vakinankaratra,1264
+earlier,Androy,Itasy,2884
+earlier,Androy,Bongolava,5724
+earlier,Androy,Haute matsiatra,4730
+earlier,Androy,Amoron'i mania,879
+earlier,Androy,Vatovavy Fitovinany,403
+earlier,Androy,Ihorombe,10967
+earlier,Androy,Atsimo-Atsinana,769
+earlier,Androy,Atsinanana,2971
+earlier,Androy,Analanjirofo,143
+earlier,Androy,Alaotra-Mangoro,2987
+earlier,Androy,Boeny,27629
+earlier,Androy,Sofia,2377
+earlier,Androy,Betsiboka,5987
+earlier,Androy,Melaky,1781
+earlier,Androy,Atsimo-Andrefana,27809
+earlier,Androy,Androy,18788
+earlier,Androy,Anosy,16593
+earlier,Androy,Menabe,5188
+earlier,Androy,Diana,9624
+earlier,Androy,Sava,128
+earlier,Anosy,Analamanga,7951
+earlier,Anosy,Vakinankaratra,1095
+earlier,Anosy,Itasy,349
+earlier,Anosy,Bongolava,716
+earlier,Anosy,Haute matsiatra,4102
+earlier,Anosy,Amoron'i mania,446
+earlier,Anosy,Vatovavy Fitovinany,605
+earlier,Anosy,Ihorombe,9391
+earlier,Anosy,Atsimo-Atsinana,1283
+earlier,Anosy,Atsinanana,1772
+earlier,Anosy,Analanjirofo,168
+earlier,Anosy,Alaotra-Mangoro,824
+earlier,Anosy,Boeny,5273
+earlier,Anosy,Sofia,647
+earlier,Anosy,Betsiboka,1301
+earlier,Anosy,Melaky,484
+earlier,Anosy,Atsimo-Andrefana,13213
+earlier,Anosy,Androy,5394
+earlier,Anosy,Anosy,22926
+earlier,Anosy,Menabe,1180
+earlier,Anosy,Diana,2945
+earlier,Anosy,Sava,207
+earlier,Menabe,Analamanga,10702
+earlier,Menabe,Vakinankaratra,5710
+earlier,Menabe,Itasy,522
+earlier,Menabe,Bongolava,2419
+earlier,Menabe,Haute matsiatra,2199
+earlier,Menabe,Amoron'i mania,3601
+earlier,Menabe,Vatovavy Fitovinany,1122
+earlier,Menabe,Ihorombe,786
+earlier,Menabe,Atsimo-Atsinana,803
+earlier,Menabe,Atsinanana,1151
+earlier,Menabe,Analanjirofo,161
+earlier,Menabe,Alaotra-Mangoro,422
+earlier,Menabe,Boeny,2677
+earlier,Menabe,Sofia,617
+earlier,Menabe,Betsiboka,515
+earlier,Menabe,Melaky,3349
+earlier,Menabe,Atsimo-Andrefana,9557
+earlier,Menabe,Androy,1450
+earlier,Menabe,Anosy,749
+earlier,Menabe,Menabe,36390
+earlier,Menabe,Diana,871
+earlier,Menabe,Sava,128
+earlier,Diana,Analamanga,15845
+earlier,Diana,Vakinankaratra,1034
+earlier,Diana,Itasy,257
+earlier,Diana,Bongolava,297
+earlier,Diana,Haute matsiatra,1291
+earlier,Diana,Amoron'i mania,913
+earlier,Diana,Vatovavy Fitovinany,658
+earlier,Diana,Ihorombe,438
+earlier,Diana,Atsimo-Atsinana,1627
+earlier,Diana,Atsinanana,3606
+earlier,Diana,Analanjirofo,886
+earlier,Diana,Alaotra-Mangoro,758
+earlier,Diana,Boeny,7109
+earlier,Diana,Sofia,10129
+earlier,Diana,Betsiboka,450
+earlier,Diana,Melaky,293
+earlier,Diana,Atsimo-Andrefana,1751
+earlier,Diana,Androy,2059
+earlier,Diana,Anosy,793
+earlier,Diana,Menabe,303
+earlier,Diana,Diana,116044
+earlier,Diana,Sava,11723
+earlier,Sava,Analamanga,11598
+earlier,Sava,Vakinankaratra,464
+earlier,Sava,Itasy,232
+earlier,Sava,Bongolava,115
+earlier,Sava,Haute matsiatra,595
+earlier,Sava,Amoron'i mania,1108
+earlier,Sava,Vatovavy Fitovinany,341
+earlier,Sava,Ihorombe,173
+earlier,Sava,Atsimo-Atsinana,535
+earlier,Sava,Atsinanana,5112
+earlier,Sava,Analanjirofo,7458
+earlier,Sava,Alaotra-Mangoro,680
+earlier,Sava,Boeny,2317
+earlier,Sava,Sofia,10312
+earlier,Sava,Betsiboka,143
+earlier,Sava,Melaky,125
+earlier,Sava,Atsimo-Andrefana,361
+earlier,Sava,Androy,92
+earlier,Sava,Anosy,199
+earlier,Sava,Menabe,108
+earlier,Sava,Diana,41751
+earlier,Sava,Sava,99933
+recent,Analamanga,Analamanga,60355
+recent,Analamanga,Vakinankaratra,3986
+recent,Analamanga,Itasy,2592
+recent,Analamanga,Bongolava,1366
+recent,Analamanga,Haute matsiatra,1264
+recent,Analamanga,Amoron'i mania,1140
+recent,Analamanga,Vatovavy Fitovinany,578
+recent,Analamanga,Ihorombe,320
+recent,Analamanga,Atsimo-Atsinana,238
+recent,Analamanga,Atsinanana,3620
+recent,Analamanga,Analanjirofo,697
+recent,Analamanga,Alaotra-Mangoro,3429
+recent,Analamanga,Boeny,2025
+recent,Analamanga,Sofia,1180
+recent,Analamanga,Betsiboka,950
+recent,Analamanga,Melaky,231
+recent,Analamanga,Atsimo-Andrefana,553
+recent,Analamanga,Androy,121
+recent,Analamanga,Anosy,429
+recent,Analamanga,Menabe,437
+recent,Analamanga,Diana,1650
+recent,Analamanga,Sava,1506
+recent,Vakinankaratra,Analamanga,23172
+recent,Vakinankaratra,Vakinankaratra,11594
+recent,Vakinankaratra,Itasy,2314
+recent,Vakinankaratra,Bongolava,1939
+recent,Vakinankaratra,Haute matsiatra,709
+recent,Vakinankaratra,Amoron'i mania,964
+recent,Vakinankaratra,Vatovavy Fitovinany,152
+recent,Vakinankaratra,Ihorombe,234
+recent,Vakinankaratra,Atsimo-Atsinana,70
+recent,Vakinankaratra,Atsinanana,1414
+recent,Vakinankaratra,Analanjirofo,191
+recent,Vakinankaratra,Alaotra-Mangoro,1300
+recent,Vakinankaratra,Boeny,864
+recent,Vakinankaratra,Sofia,269
+recent,Vakinankaratra,Betsiboka,237
+recent,Vakinankaratra,Melaky,32
+recent,Vakinankaratra,Atsimo-Andrefana,241
+recent,Vakinankaratra,Androy,21
+recent,Vakinankaratra,Anosy,93
+recent,Vakinankaratra,Menabe,1004
+recent,Vakinankaratra,Diana,385
+recent,Vakinankaratra,Sava,275
+recent,Itasy,Analamanga,8960
+recent,Itasy,Vakinankaratra,831
+recent,Itasy,Itasy,2834
+recent,Itasy,Bongolava,3128
+recent,Itasy,Haute matsiatra,73
+recent,Itasy,Amoron'i mania,175
+recent,Itasy,Vatovavy Fitovinany,10
+recent,Itasy,Ihorombe,20
+recent,Itasy,Atsimo-Atsinana,15
+recent,Itasy,Atsinanana,206
+recent,Itasy,Analanjirofo,34
+recent,Itasy,Alaotra-Mangoro,206
+recent,Itasy,Boeny,215
+recent,Itasy,Sofia,91
+recent,Itasy,Betsiboka,122
+recent,Itasy,Melaky,31
+recent,Itasy,Atsimo-Andrefana,35
+recent,Itasy,Androy,27
+recent,Itasy,Anosy,11
+recent,Itasy,Menabe,23
+recent,Itasy,Diana,32
+recent,Itasy,Sava,60
+recent,Bongolava,Analamanga,2156
+recent,Bongolava,Vakinankaratra,393
+recent,Bongolava,Itasy,1296
+recent,Bongolava,Bongolava,1571
+recent,Bongolava,Haute matsiatra,105
+recent,Bongolava,Amoron'i mania,432
+recent,Bongolava,Vatovavy Fitovinany,79
+recent,Bongolava,Ihorombe,28
+recent,Bongolava,Atsimo-Atsinana,22
+recent,Bongolava,Atsinanana,71
+recent,Bongolava,Analanjirofo,26
+recent,Bongolava,Alaotra-Mangoro,101
+recent,Bongolava,Boeny,179
+recent,Bongolava,Sofia,97
+recent,Bongolava,Betsiboka,212
+recent,Bongolava,Melaky,169
+recent,Bongolava,Atsimo-Andrefana,22
+recent,Bongolava,Androy,71
+recent,Bongolava,Anosy,12
+recent,Bongolava,Menabe,73
+recent,Bongolava,Diana,39
+recent,Bongolava,Sava,46
+recent,Haute matsiatra,Analamanga,4201
+recent,Haute matsiatra,Vakinankaratra,701
+recent,Haute matsiatra,Itasy,131
+recent,Haute matsiatra,Bongolava,336
+recent,Haute matsiatra,Haute matsiatra,11002
+recent,Haute matsiatra,Amoron'i mania,1121
+recent,Haute matsiatra,Vatovavy Fitovinany,1154
+recent,Haute matsiatra,Ihorombe,2786
+recent,Haute matsiatra,Atsimo-Atsinana,323
+recent,Haute matsiatra,Atsinanana,471
+recent,Haute matsiatra,Analanjirofo,103
+recent,Haute matsiatra,Alaotra-Mangoro,201
+recent,Haute matsiatra,Boeny,636
+recent,Haute matsiatra,Sofia,103
+recent,Haute matsiatra,Betsiboka,180
+recent,Haute matsiatra,Melaky,37
+recent,Haute matsiatra,Atsimo-Andrefana,962
+recent,Haute matsiatra,Androy,115
+recent,Haute matsiatra,Anosy,247
+recent,Haute matsiatra,Menabe,245
+recent,Haute matsiatra,Diana,406
+recent,Haute matsiatra,Sava,158
+recent,Amoron'i mania,Analamanga,3998
+recent,Amoron'i mania,Vakinankaratra,1518
+recent,Amoron'i mania,Itasy,408
+recent,Amoron'i mania,Bongolava,1786
+recent,Amoron'i mania,Haute matsiatra,1855
+recent,Amoron'i mania,Amoron'i mania,3384
+recent,Amoron'i mania,Vatovavy Fitovinany,369
+recent,Amoron'i mania,Ihorombe,272
+recent,Amoron'i mania,Atsimo-Atsinana,97
+recent,Amoron'i mania,Atsinanana,591
+recent,Amoron'i mania,Analanjirofo,528
+recent,Amoron'i mania,Alaotra-Mangoro,338
+recent,Amoron'i mania,Boeny,1092
+recent,Amoron'i mania,Sofia,290
+recent,Amoron'i mania,Betsiboka,463
+recent,Amoron'i mania,Melaky,92
+recent,Amoron'i mania,Atsimo-Andrefana,306
+recent,Amoron'i mania,Androy,24
+recent,Amoron'i mania,Anosy,54
+recent,Amoron'i mania,Menabe,507
+recent,Amoron'i mania,Diana,399
+recent,Amoron'i mania,Sava,536
+recent,Vatovavy Fitovinany,Analamanga,2752
+recent,Vatovavy Fitovinany,Vakinankaratra,209
+recent,Vatovavy Fitovinany,Itasy,49
+recent,Vatovavy Fitovinany,Bongolava,318
+recent,Vatovavy Fitovinany,Haute matsiatra,1733
+recent,Vatovavy Fitovinany,Amoron'i mania,368
+recent,Vatovavy Fitovinany,Vatovavy Fitovinany,4247
+recent,Vatovavy Fitovinany,Ihorombe,573
+recent,Vatovavy Fitovinany,Atsimo-Atsinana,448
+recent,Vatovavy Fitovinany,Atsinanana,810
+recent,Vatovavy Fitovinany,Analanjirofo,165
+recent,Vatovavy Fitovinany,Alaotra-Mangoro,108
+recent,Vatovavy Fitovinany,Boeny,976
+recent,Vatovavy Fitovinany,Sofia,90
+recent,Vatovavy Fitovinany,Betsiboka,166
+recent,Vatovavy Fitovinany,Melaky,233
+recent,Vatovavy Fitovinany,Atsimo-Andrefana,258
+recent,Vatovavy Fitovinany,Androy,10
+recent,Vatovavy Fitovinany,Anosy,81
+recent,Vatovavy Fitovinany,Menabe,319
+recent,Vatovavy Fitovinany,Diana,493
+recent,Vatovavy Fitovinany,Sava,250
+recent,Ihorombe,Analamanga,364
+recent,Ihorombe,Vakinankaratra,75
+recent,Ihorombe,Itasy,14
+recent,Ihorombe,Bongolava,61
+recent,Ihorombe,Haute matsiatra,926
+recent,Ihorombe,Amoron'i mania,128
+recent,Ihorombe,Vatovavy Fitovinany,169
+recent,Ihorombe,Ihorombe,1494
+recent,Ihorombe,Atsimo-Atsinana,181
+recent,Ihorombe,Atsinanana,49
+recent,Ihorombe,Analanjirofo,3
+recent,Ihorombe,Alaotra-Mangoro,20
+recent,Ihorombe,Boeny,83
+recent,Ihorombe,Sofia,8
+recent,Ihorombe,Betsiboka,18
+recent,Ihorombe,Melaky,32
+recent,Ihorombe,Atsimo-Andrefana,451
+recent,Ihorombe,Androy,166
+recent,Ihorombe,Anosy,186
+recent,Ihorombe,Menabe,34
+recent,Ihorombe,Diana,39
+recent,Ihorombe,Sava,3
+recent,Atsimo-Atsinana,Analamanga,954
+recent,Atsimo-Atsinana,Vakinankaratra,57
+recent,Atsimo-Atsinana,Itasy,18
+recent,Atsimo-Atsinana,Bongolava,126
+recent,Atsimo-Atsinana,Haute matsiatra,642
+recent,Atsimo-Atsinana,Amoron'i mania,86
+recent,Atsimo-Atsinana,Vatovavy Fitovinany,803
+recent,Atsimo-Atsinana,Ihorombe,562
+recent,Atsimo-Atsinana,Atsimo-Atsinana,1701
+recent,Atsimo-Atsinana,Atsinanana,852
+recent,Atsimo-Atsinana,Analanjirofo,38
+recent,Atsimo-Atsinana,Alaotra-Mangoro,70
+recent,Atsimo-Atsinana,Boeny,828
+recent,Atsimo-Atsinana,Sofia,124
+recent,Atsimo-Atsinana,Betsiboka,81
+recent,Atsimo-Atsinana,Melaky,50
+recent,Atsimo-Atsinana,Atsimo-Andrefana,190
+recent,Atsimo-Atsinana,Androy,17
+recent,Atsimo-Atsinana,Anosy,188
+recent,Atsimo-Atsinana,Menabe,180
+recent,Atsimo-Atsinana,Diana,997
+recent,Atsimo-Atsinana,Sava,136
+recent,Atsinanana,Analamanga,2997
+recent,Atsinanana,Vakinankaratra,316
+recent,Atsinanana,Itasy,63
+recent,Atsinanana,Bongolava,38
+recent,Atsinanana,Haute matsiatra,176
+recent,Atsinanana,Amoron'i mania,178
+recent,Atsinanana,Vatovavy Fitovinany,358
+recent,Atsinanana,Ihorombe,42
+recent,Atsinanana,Atsimo-Atsinana,185
+recent,Atsinanana,Atsinanana,10764
+recent,Atsinanana,Analanjirofo,1780
+recent,Atsinanana,Alaotra-Mangoro,962
+recent,Atsinanana,Boeny,269
+recent,Atsinanana,Sofia,75
+recent,Atsinanana,Betsiboka,97
+recent,Atsinanana,Melaky,18
+recent,Atsinanana,Atsimo-Andrefana,81
+recent,Atsinanana,Androy,67
+recent,Atsinanana,Anosy,64
+recent,Atsinanana,Menabe,43
+recent,Atsinanana,Diana,281
+recent,Atsinanana,Sava,294
+recent,Analanjirofo,Analamanga,626
+recent,Analanjirofo,Vakinankaratra,57
+recent,Analanjirofo,Itasy,11
+recent,Analanjirofo,Bongolava,29
+recent,Analanjirofo,Haute matsiatra,110
+recent,Analanjirofo,Amoron'i mania,141
+recent,Analanjirofo,Vatovavy Fitovinany,31
+recent,Analanjirofo,Ihorombe,9
+recent,Analanjirofo,Atsimo-Atsinana,9
+recent,Analanjirofo,Atsinanana,4467
+recent,Analanjirofo,Analanjirofo,4377
+recent,Analanjirofo,Alaotra-Mangoro,244
+recent,Analanjirofo,Boeny,171
+recent,Analanjirofo,Sofia,278
+recent,Analanjirofo,Betsiboka,22
+recent,Analanjirofo,Melaky,8
+recent,Analanjirofo,Atsimo-Andrefana,52
+recent,Analanjirofo,Androy,6
+recent,Analanjirofo,Anosy,12
+recent,Analanjirofo,Menabe,4
+recent,Analanjirofo,Diana,246
+recent,Analanjirofo,Sava,1066
+recent,Alaotra-Mangoro,Analamanga,5537
+recent,Alaotra-Mangoro,Vakinankaratra,408
+recent,Alaotra-Mangoro,Itasy,143
+recent,Alaotra-Mangoro,Bongolava,112
+recent,Alaotra-Mangoro,Haute matsiatra,110
+recent,Alaotra-Mangoro,Amoron'i mania,176
+recent,Alaotra-Mangoro,Vatovavy Fitovinany,72
+recent,Alaotra-Mangoro,Ihorombe,41
+recent,Alaotra-Mangoro,Atsimo-Atsinana,42
+recent,Alaotra-Mangoro,Atsinanana,2006
+recent,Alaotra-Mangoro,Analanjirofo,361
+recent,Alaotra-Mangoro,Alaotra-Mangoro,5588
+recent,Alaotra-Mangoro,Boeny,235
+recent,Alaotra-Mangoro,Sofia,135
+recent,Alaotra-Mangoro,Betsiboka,533
+recent,Alaotra-Mangoro,Melaky,31
+recent,Alaotra-Mangoro,Atsimo-Andrefana,70
+recent,Alaotra-Mangoro,Androy,24
+recent,Alaotra-Mangoro,Anosy,37
+recent,Alaotra-Mangoro,Menabe,54
+recent,Alaotra-Mangoro,Diana,93
+recent,Alaotra-Mangoro,Sava,136
+recent,Boeny,Analamanga,2425
+recent,Boeny,Vakinankaratra,313
+recent,Boeny,Itasy,104
+recent,Boeny,Bongolava,66
+recent,Boeny,Haute matsiatra,265
+recent,Boeny,Amoron'i mania,381
+recent,Boeny,Vatovavy Fitovinany,164
+recent,Boeny,Ihorombe,70
+recent,Boeny,Atsimo-Atsinana,148
+recent,Boeny,Atsinanana,419
+recent,Boeny,Analanjirofo,82
+recent,Boeny,Alaotra-Mangoro,147
+recent,Boeny,Boeny,7844
+recent,Boeny,Sofia,1283
+recent,Boeny,Betsiboka,586
+recent,Boeny,Melaky,237
+recent,Boeny,Atsimo-Andrefana,168
+recent,Boeny,Androy,320
+recent,Boeny,Anosy,81
+recent,Boeny,Menabe,124
+recent,Boeny,Diana,1023
+recent,Boeny,Sava,221
+recent,Sofia,Analamanga,856
+recent,Sofia,Vakinankaratra,70
+recent,Sofia,Itasy,36
+recent,Sofia,Bongolava,11
+recent,Sofia,Haute matsiatra,141
+recent,Sofia,Amoron'i mania,87
+recent,Sofia,Vatovavy Fitovinany,9
+recent,Sofia,Ihorombe,26
+recent,Sofia,Atsimo-Atsinana,45
+recent,Sofia,Atsinanana,148
+recent,Sofia,Analanjirofo,815
+recent,Sofia,Alaotra-Mangoro,73
+recent,Sofia,Boeny,2196
+recent,Sofia,Sofia,8117
+recent,Sofia,Betsiboka,182
+recent,Sofia,Melaky,59
+recent,Sofia,Atsimo-Andrefana,44
+recent,Sofia,Androy,65
+recent,Sofia,Anosy,10
+recent,Sofia,Menabe,32
+recent,Sofia,Diana,3282
+recent,Sofia,Sava,1387
+recent,Betsiboka,Analamanga,605
+recent,Betsiboka,Vakinankaratra,82
+recent,Betsiboka,Itasy,30
+recent,Betsiboka,Bongolava,70
+recent,Betsiboka,Haute matsiatra,46
+recent,Betsiboka,Amoron'i mania,141
+recent,Betsiboka,Vatovavy Fitovinany,54
+recent,Betsiboka,Ihorombe,5
+recent,Betsiboka,Atsimo-Atsinana,10
+recent,Betsiboka,Atsinanana,34
+recent,Betsiboka,Analanjirofo,9
+recent,Betsiboka,Alaotra-Mangoro,348
+recent,Betsiboka,Boeny,822
+recent,Betsiboka,Sofia,171
+recent,Betsiboka,Betsiboka,1389
+recent,Betsiboka,Melaky,38
+recent,Betsiboka,Atsimo-Andrefana,24
+recent,Betsiboka,Androy,70
+recent,Betsiboka,Anosy,4
+recent,Betsiboka,Menabe,18
+recent,Betsiboka,Diana,38
+recent,Betsiboka,Sava,17
+recent,Melaky,Analamanga,224
+recent,Melaky,Vakinankaratra,24
+recent,Melaky,Itasy,3
+recent,Melaky,Bongolava,158
+recent,Melaky,Haute matsiatra,26
+recent,Melaky,Amoron'i mania,56
+recent,Melaky,Vatovavy Fitovinany,36
+recent,Melaky,Ihorombe,16
+recent,Melaky,Atsimo-Atsinana,23
+recent,Melaky,Atsinanana,36
+recent,Melaky,Analanjirofo,2
+recent,Melaky,Alaotra-Mangoro,19
+recent,Melaky,Boeny,308
+recent,Melaky,Sofia,70
+recent,Melaky,Betsiboka,50
+recent,Melaky,Melaky,1254
+recent,Melaky,Atsimo-Andrefana,33
+recent,Melaky,Androy,25
+recent,Melaky,Anosy,16
+recent,Melaky,Menabe,132
+recent,Melaky,Diana,44
+recent,Melaky,Sava,11
+recent,Atsimo-Andrefana,Analamanga,1979
+recent,Atsimo-Andrefana,Vakinankaratra,231
+recent,Atsimo-Andrefana,Itasy,44
+recent,Atsimo-Andrefana,Bongolava,66
+recent,Atsimo-Andrefana,Haute matsiatra,697
+recent,Atsimo-Andrefana,Amoron'i mania,242
+recent,Atsimo-Andrefana,Vatovavy Fitovinany,104
+recent,Atsimo-Andrefana,Ihorombe,923
+recent,Atsimo-Andrefana,Atsimo-Atsinana,105
+recent,Atsimo-Andrefana,Atsinanana,331
+recent,Atsimo-Andrefana,Analanjirofo,42
+recent,Atsimo-Andrefana,Alaotra-Mangoro,126
+recent,Atsimo-Andrefana,Boeny,798
+recent,Atsimo-Andrefana,Sofia,119
+recent,Atsimo-Andrefana,Betsiboka,71
+recent,Atsimo-Andrefana,Melaky,175
+recent,Atsimo-Andrefana,Atsimo-Andrefana,13551
+recent,Atsimo-Andrefana,Androy,630
+recent,Atsimo-Andrefana,Anosy,387
+recent,Atsimo-Andrefana,Menabe,1325
+recent,Atsimo-Andrefana,Diana,1464
+recent,Atsimo-Andrefana,Sava,101
+recent,Androy,Analamanga,458
+recent,Androy,Vakinankaratra,71
+recent,Androy,Itasy,127
+recent,Androy,Bongolava,297
+recent,Androy,Haute matsiatra,255
+recent,Androy,Amoron'i mania,60
+recent,Androy,Vatovavy Fitovinany,18
+recent,Androy,Ihorombe,828
+recent,Androy,Atsimo-Atsinana,34
+recent,Androy,Atsinanana,243
+recent,Androy,Analanjirofo,14
+recent,Androy,Alaotra-Mangoro,140
+recent,Androy,Boeny,1817
+recent,Androy,Sofia,184
+recent,Androy,Betsiboka,432
+recent,Androy,Melaky,77
+recent,Androy,Atsimo-Andrefana,2257
+recent,Androy,Androy,1212
+recent,Androy,Anosy,864
+recent,Androy,Menabe,278
+recent,Androy,Diana,972
+recent,Androy,Sava,23
+recent,Anosy,Analamanga,619
+recent,Anosy,Vakinankaratra,76
+recent,Anosy,Itasy,14
+recent,Anosy,Bongolava,22
+recent,Anosy,Haute matsiatra,342
+recent,Anosy,Amoron'i mania,25
+recent,Anosy,Vatovavy Fitovinany,56
+recent,Anosy,Ihorombe,711
+recent,Anosy,Atsimo-Atsinana,135
+recent,Anosy,Atsinanana,142
+recent,Anosy,Analanjirofo,48
+recent,Anosy,Alaotra-Mangoro,51
+recent,Anosy,Boeny,296
+recent,Anosy,Sofia,63
+recent,Anosy,Betsiboka,71
+recent,Anosy,Melaky,15
+recent,Anosy,Atsimo-Andrefana,1046
+recent,Anosy,Androy,378
+recent,Anosy,Anosy,1359
+recent,Anosy,Menabe,83
+recent,Anosy,Diana,299
+recent,Anosy,Sava,20
+recent,Menabe,Analamanga,949
+recent,Menabe,Vakinankaratra,677
+recent,Menabe,Itasy,59
+recent,Menabe,Bongolava,158
+recent,Menabe,Haute matsiatra,279
+recent,Menabe,Amoron'i mania,396
+recent,Menabe,Vatovavy Fitovinany,129
+recent,Menabe,Ihorombe,69
+recent,Menabe,Atsimo-Atsinana,90
+recent,Menabe,Atsinanana,94
+recent,Menabe,Analanjirofo,23
+recent,Menabe,Alaotra-Mangoro,83
+recent,Menabe,Boeny,232
+recent,Menabe,Sofia,69
+recent,Menabe,Betsiboka,38
+recent,Menabe,Melaky,816
+recent,Menabe,Atsimo-Andrefana,870
+recent,Menabe,Androy,104
+recent,Menabe,Anosy,57
+recent,Menabe,Menabe,2736
+recent,Menabe,Diana,122
+recent,Menabe,Sava,34
+recent,Diana,Analamanga,1276
+recent,Diana,Vakinankaratra,118
+recent,Diana,Itasy,21
+recent,Diana,Bongolava,14
+recent,Diana,Haute matsiatra,114
+recent,Diana,Amoron'i mania,83
+recent,Diana,Vatovavy Fitovinany,45
+recent,Diana,Ihorombe,39
+recent,Diana,Atsimo-Atsinana,100
+recent,Diana,Atsinanana,229
+recent,Diana,Analanjirofo,93
+recent,Diana,Alaotra-Mangoro,60
+recent,Diana,Boeny,638
+recent,Diana,Sofia,880
+recent,Diana,Betsiboka,59
+recent,Diana,Melaky,17
+recent,Diana,Atsimo-Andrefana,147
+recent,Diana,Androy,121
+recent,Diana,Anosy,74
+recent,Diana,Menabe,30
+recent,Diana,Diana,8723
+recent,Diana,Sava,1437
+recent,Sava,Analamanga,1128
+recent,Sava,Vakinankaratra,83
+recent,Sava,Itasy,25
+recent,Sava,Bongolava,3
+recent,Sava,Haute matsiatra,85
+recent,Sava,Amoron'i mania,110
+recent,Sava,Vatovavy Fitovinany,15
+recent,Sava,Ihorombe,11
+recent,Sava,Atsimo-Atsinana,27
+recent,Sava,Atsinanana,396
+recent,Sava,Analanjirofo,472
+recent,Sava,Alaotra-Mangoro,50
+recent,Sava,Boeny,334
+recent,Sava,Sofia,561
+recent,Sava,Betsiboka,19
+recent,Sava,Melaky,17
+recent,Sava,Atsimo-Andrefana,17
+recent,Sava,Androy,10
+recent,Sava,Anosy,12
+recent,Sava,Menabe,8
+recent,Sava,Diana,2569
+recent,Sava,Sava,8179

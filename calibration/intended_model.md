@@ -67,7 +67,7 @@ With twice the town jobs, the correlation is 0.91 and Analamanga holds 17.6% of 
 
 ## Next steps for the visualiser
 
-1. **Done (9 December): the v2 calibration of `INTENDED`.** It has 8 dials: the six old ones, plus `capScale` (number of town jobs, 0.5–4) and `hardshipReview` (1–5). 4,000 runs took 70 minutes.
+1. **Done (9 December): the v2 calibration of `INTENDED`** (superseded by step 2; its outputs are in `v2/ghspop_attempt/`). It has 8 dials: the six old ones, plus `capScale` (number of town jobs, 0.5–4) and `hardshipReview` (1–5). 4,000 runs took 70 minutes.
    - **First scoring, all 22 population shares: not usable.** The sim's 1985 starting population (GHS-POP) is up to 3 times off the 2018 census in small regions (Ihorombe, Melaky, Androy, Menabe), and migration can't close that. The calibration gave up on towns instead (national town jobs 1%). Archived in `v2/allpop_attempt/`.
    - **Rescored with only Analamanga's population share** (`_use` in `v2/targets.json`), the runaway guard. No new runs were needed.
    - **Best settings:**
@@ -90,14 +90,28 @@ With twice the town jobs, the correlation is 0.91 and Analamanga holds 17.6% of 
      The emulator predicted 0.317 for food insecurity: it's off at this corner of the dials. Everyone has work, 12% of adults are on fallback work, and 4% of people move a year, 84% of them distress moves (unchecked).
    - **Sensitivity:** town jobs depend on the number of jobs (67% national) and the wage (35%); food insecurity on subsistence (97%). Moving cost, decisions and hardship review have no effect on any target, as with v1. They can only be pinned down by a migration target.
    - **Still outside the tolerance bands:** Vakinankaratra and Itasy (census more urban than the model), and Analamanga's population (the model's is a little high).
-2. **Add a migration target when Roland's data arrives.** Without one, the move rate is unchecked. Requested on 9 December:
-   - the 2018 census migration tables (moves in the last 12 months, and lifetime moves, between all 22 regions);
-   - the census migrant table behind our urban targets;
-   - regional birth and death rates, to separate natural growth from migration in the population targets;
-   - the 1993 census (RGPH 1993) population by region, to give the sim better starting shares than GHS-POP's 1985 estimates. With those, all 22 population shares could be scored, not only Analamanga's;
-   - Roland's calibration outputs.
+2. **Done (9 December): census data and a rerun with migration targets.** Roland sent the RGPH-3 volumes rather than spreadsheets. They are extracted into `calibration/census/` (see its README); the PDFs stay in the private `docs/`.
+   - **Starting population:** a new `startPop` switch. `"census"` (used by `INTENDED`) takes the 1993 census back to 1985 at each province's 1975–93 growth rate. `"ghs"` keeps GHS-POP, as the MATLAB does. GHS-POP is up to 2× too low in Melaky, Ihorombe, Androy and Menabe. With the census start, all 22 population shares are scored again; the GHS-POP rescoring is archived in `v2/ghspop_attempt/`.
+   - **Migration targets** (`migration_2018` in `v2/targets.json`): moves between regions in the 12 months before the census (0.87% of people), and each region's lifetime net migration as a share of its 2018 population. `summaries.mjs` now records net moves per region since 1985.
+   - **What the census says:** people leave the highlands (Vakinankaratra, Haute Matsiatra, Amoron'i Mania, Itasy) and Androy. They go to Analamanga, but also to the western and southern frontier (Bongolava, Ihorombe, Boeny, Betsiboka, Menabe) and the port regions (Diana, Atsinanana). Analamanga takes only about 30% of moves between regions.
+   - **Result: the national dials can't fit this.** Checked in the real model, 3 seeds:
 
-   Then add moves between regions to `summaries.mjs` and the targets, and rerun (about 80 minutes plus notebooks).
+     | Measure | Old best settings | New best settings | Census |
+     |---|---|---|---|
+     | Moves between regions a year | 4.1% | 0.4% | 0.87% |
+     | Net migration: correlation with census | −0.36 | 0.00 | |
+     | Population shares: RMSE | 0.014 | 0.011 | |
+     | Town-job shares: correlation | 0.92 | 0.47 | |
+     | Analamanga town jobs | 41% | 16% | |
+     | Food insecurity | 0.23 | 0.17 | 0.317 |
+
+     The new best settings (town wage ×0.67, moving cost 101) mostly switch movement off. The old ones move people in the wrong direction: they fill the highlands and empty the west (Menabe −31%, Melaky −30%, Boeny −27%).
+   - **A flaw in notebooks 3 and 4:** net migration as a share of the region's 2018 population blows up when a run nearly empties a small region. That makes the tolerance bands huge (±52 for Bongolava), so those notebooks can't test direction. Dividing by the national population (`s_net × s_pop`, which needs no new runs) would fix it.
+   - **What's missing from the model** (doubts, not yet decided):
+     - land pressure: farm returns don't fall as a region fills, and empty land doesn't pull;
+     - pull from other cities: town wages are the same everywhere (V9);
+     - distress moves go to the nearest region rather than towards work, and they are 84% of moves.
+   - **Still not received:** regional birth and death rates, and Roland's calibration outputs.
 3. **Settle the fixed assumptions,** each either backed by data or turned into a dial:
    - the fallback pay (0.9 of food need);
    - the distress line (half the food need, Roland's fixed value);
@@ -105,8 +119,9 @@ With twice the town jobs, the correlation is 0.91 and Analamanga holds 17.6% of 
    - the range for reviewing options (ours is 2–30% a quarter, MATLAB's calibration 21–86%).
 4. **Speed:** a run now takes about 16 s, against 6.7 s before. The chance-of-a-place calculation is the likely cost, and could be cached once per region per quarter.
 5. **The website:** decide whether `INTENDED` becomes a preset in the Rules tab or the default, and whether the /calibration page shows v2 alongside v1. Both need a commit and an OK to push.
-6. **V8, town and country per region (I4).** We have half of this already: agents switch between farm and town jobs within a region at no moving cost. A small switching cost and a town living-cost premium would make it the 44-node idea without doubling the map. Do it once a migration target exists to test it.
-7. **V9, town wage and job numbers by region:** only if the national dials plus census caps leave a clear regional pattern unexplained.
+6. **V8, town and country per region (I4).** We have half of this already: agents switch between farm and town jobs within a region at no moving cost. A small switching cost and a town living-cost premium would make it the 44-node idea without doubling the map. Now testable against the migration target.
+7. **V9, town wage and job numbers by region:** the migration result above now argues for it (the port regions are receivers in the census, but losers in the model).
+8. **Land pressure:** farm returns that fall with population density, so crowded highlands push and the frontier pulls. A new mechanism, so it needs a decision with Roland.
 
 ## Part 2: suggested changes for the MATLAB
 

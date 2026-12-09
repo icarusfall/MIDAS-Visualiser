@@ -59,7 +59,9 @@ regions = [k for k in targets["urban_share_2018"] if not k.startswith("_")]
 urban_cols = ["s_urban_" + r for r in regions]
 # a model version may also be scored on each region's share of the population
 pop_cols = ["s_pop_" + r for r in regions] if "population_share_2018" in targets else []
-OUTPUTS = urban_cols + pop_cols + ["s_urban_national", "s_fi_ag"]
+# and on census migration: the move rate and net moves into each region (v2)
+mig_cols = (["s_move_rate"] + ["s_net_" + r for r in regions]) if "migration_2018" in targets else []
+OUTPUTS = urban_cols + pop_cols + ["s_urban_national", "s_fi_ag"] + mig_cols
 print(f"{len(runs):,} runs; {len(dials)} dials in; {len(OUTPUTS)} outcomes out")
 """)
 
@@ -358,8 +360,20 @@ def pop_term(out):
     if not pj: return 0
     return POP_WEIGHT * ((np.log(np.clip(out[:, pj], 1e-4, None)) - np.log(pop_target)) ** 2).mean(1)
 
+# census migration (v2): the move rate on a log scale (the model was ~5x too mobile), net moves per person as they are
+MOVE_WEIGHT, NET_WEIGHT = (0.25, 1.0) if mig_cols else (0.0, 0.0)
+if mig_cols:
+    mvj = OUTPUTS.index("s_move_rate"); nj = [OUTPUTS.index("s_net_" + r) for r in regions]
+    move_target = targets["migration_2018"]["move_rate"]["target"]
+    net_target = np.array([targets["migration_2018"]["net_lifetime"][r] for r in regions])
+
+def mig_term(out):
+    if not mig_cols: return 0
+    return (MOVE_WEIGHT * (np.log(np.clip(out[:, mvj], 1e-5, None)) - np.log(move_target)) ** 2
+            + NET_WEIGHT * ((out[:, nj] - net_target) ** 2).mean(1))
+
 def score_np(out):
-    return ((out[:, ui] - urban_target) ** 2).mean(1) + FI_WEIGHT * (out[:, fj] - fi_target) ** 2 + pop_term(out)
+    return ((out[:, ui] - urban_target) ** 2).mean(1) + FI_WEIGHT * (out[:, fj] - fi_target) ** 2 + pop_term(out) + mig_term(out)
 
 # (a) brute force over the million
 s = score_np(preds)
@@ -372,6 +386,7 @@ opt = torch.optim.Adam([z], lr=0.05)
 for step in range(600):
     out = model(torch.sigmoid(z)) * ys_ + ym
     loss_each = ((out[:, ui] - ut) ** 2).mean(1) + FI_WEIGHT * (out[:, fj] - fi_target) ** 2
+    if mig_cols: loss_each = loss_each + MOVE_WEIGHT * (torch.log(out[:, mvj].clamp(min=1e-5)) - np.log(move_target)) ** 2 + NET_WEIGHT * ((out[:, nj] - T(net_target)) ** 2).mean(1)
     if pj: loss_each = loss_each + POP_WEIGHT * ((torch.log(out[:, pj].clamp(min=1e-4)) - T(np.log(pop_target))) ** 2).mean(1)
     opt.zero_grad(); loss_each.sum().backward(); opt.step()
 best_b = torch.sigmoid(z[loss_each.argmin()]).detach().cpu().numpy()
