@@ -46,10 +46,10 @@ DIALS, OUTPUTS = saved["dials"], saved["outputs"]
 dials = list(DIALS)
 lo = np.array([DIALS[d][0] for d in dials]); hi = np.array([DIALS[d][1] for d in dials])
 regions = [k for k in targets["urban_share_2018"] if not k.startswith("_")]
-OBSERVED = ["s_urban_" + r for r in regions] + ["s_fi_ag"]   # what a census + survey shows
+OBSERVED = ["s_urban_" + r for r in regions] + (["s_pop_" + r for r in targets["population_share_2018"].get("_use", regions)] if "population_share_2018" in targets else []) + ["s_fi_ag"]   # what a census + survey shows
 T = lambda a: torch.tensor(np.asarray(a), dtype=torch.float32, device=device)
 NAMES = {"droughtScale": "drought strength", "subsistence": "cost of living", "urbanMult": "town wage premium",
-         "movingCost": "cost of moving", "shareFraction": "money sent home", "decisionRate": "how often people reconsider"}
+         "movingCost": "cost of moving", "shareFraction": "money sent home", "decisionRate": "how often people reconsider", "capScale": "number of town jobs", "hardshipReview": "hardship raises reviews"}
 print(f"{len(runs):,} training runs; {len(OBSERVED)} observed numbers in, {len(dials)} dials out")
 """)
 
@@ -262,7 +262,9 @@ L3 = recovery3[[f"low_{d}" for d in dials]].values; H3 = recovery3[[f"high_{d}" 
 print(f"answered all 40 in {dt:.1f}s ({dt / 40 * 1000:.0f} ms each, almost all of it drawing samples); "
       f"part 3 needed 2,000,000 emulator calls per question")
 
-fig, axes = plt.subplots(2, 3, figsize=(11.5, 6.8))
+ncol = (len(dials) + 1) // 2            # 2 x 3 for six dials
+fig, axes = plt.subplots(2, ncol, figsize=(11.5 * ncol / 3, 6.8))
+for ax in axes.ravel()[len(dials):]: ax.axis("off")
 for i, (ax, d) in enumerate(zip(axes.ravel(), dials)):
     off = (hi[i] - lo[i]) * 0.008
     ax.vlines(TRUE[:, i] - off, L3[:, i], H3[:, i], color="lightgrey", lw=2, label="part 3 (2M emulator calls)")
@@ -327,7 +329,7 @@ So we do a **posterior predictive check**: take settings from its cloud, push th
 """)
 
 code(r"""
-real_obs = np.array([targets["urban_share_2018"][r] for r in regions] + [targets["food_insecurity"]["target"]])
+real_obs = np.array([targets["urban_share_2018"][r] for r in regions] + [targets["population_share_2018"][r] for r in (targets["population_share_2018"].get("_use", regions) if "population_share_2018" in targets else [])] + [targets["food_insecurity"]["target"]])
 post = net_fake.sample(T(scale_obs(real_obs)), 4000)
 post_real = lo + post * (hi - lo)
 summary = pd.DataFrame({"5%": np.percentile(post_real, 5, 0), "median": np.median(post_real, 0), "95%": np.percentile(post_real, 95, 0),
@@ -335,17 +337,18 @@ summary = pd.DataFrame({"5%": np.percentile(post_real, 5, 0), "median": np.media
 display(summary.round(3))
 
 pred = emulate(post)
+R = len(regions)   # the first R observed numbers are the urban shares
 fig, ax = plt.subplots(figsize=(6.2, 6))
-ax.errorbar(real_obs[:-1], np.median(pred[:, :-1], 0),
-            yerr=[np.median(pred[:, :-1], 0) - np.percentile(pred[:, :-1], 5, 0), np.percentile(pred[:, :-1], 95, 0) - np.median(pred[:, :-1], 0)],
+ax.errorbar(real_obs[:R], np.median(pred[:, :R], 0),
+            yerr=[np.median(pred[:, :R], 0) - np.percentile(pred[:, :R], 5, 0), np.percentile(pred[:, :R], 95, 0) - np.median(pred[:, :R], 0)],
             fmt="o", color="#4d9fd6", label="model at the network's settings (middle 90%)")
-for r, x, y in zip(regions, real_obs[:-1], np.median(pred[:, :-1], 0)):
+for r, x, y in zip(regions, real_obs[:R], np.median(pred[:, :R], 0)):
     ax.annotate(r, (x, y), fontsize=7, xytext=(3, 2), textcoords="offset points")
 m = real_obs.max() * 1.15
 ax.plot([0, m], [0, m], color="grey", ls="--"); ax.set_xlabel("census 2018 urban share"); ax.set_ylabel("model town-jobs share")
 ax.legend(fontsize=8); ax.set_title("Posterior predictive check"); plt.show()
 print(f"food insecurity: census {real_obs[-1]:.3f}, model at the network's settings {np.median(pred[:, -1]):.3f}")
-gap = real_obs[:-1] - np.median(pred[:, :-1], 0)
+gap = real_obs[:R] - np.median(pred[:, :R], 0)
 print("biggest misses (census minus model):", ", ".join(f"{regions[i]} {gap[i]:+.2f}" for i in np.argsort(-np.abs(gap))[:4]))
 """)
 

@@ -1,0 +1,129 @@
+{
+  "sensitivity": {
+    "food insecurity": {
+      "droughtScale": 0.0081,
+      "subsistence": 1.0054,
+      "urbanMult": 0.0103,
+      "movingCost": 0.0012,
+      "shareFraction": 0.014,
+      "decisionRate": 0.0027,
+      "capScale": 0.0098,
+      "(luck)": 0.0001
+    },
+    "town jobs, national": {
+      "droughtScale": 0.0147,
+      "subsistence": 0.0669,
+      "urbanMult": 0.4608,
+      "movingCost": 0.0054,
+      "shareFraction": 0.0027,
+      "decisionRate": 0.0188,
+      "capScale": 0.6161,
+      "(luck)": 0.0017
+    },
+    "town jobs, average region": {
+      "droughtScale": 0.0392,
+      "subsistence": 0.1689,
+      "urbanMult": 0.4105,
+      "movingCost": 0.0159,
+      "shareFraction": 0.0163,
+      "decisionRate": 0.0566,
+      "capScale": 0.3239,
+      "(luck)": 0.1813
+    }
+  },
+  "band": {
+    "s_urban_Analamanga": 0.10814224481518586,
+    "s_urban_Bongolava": 0.1442863033522054,
+    "s_urban_Itasy": 0.32753697225444756,
+    "s_urban_Vakinankaratra": 0.1527689600992361,
+    "s_urban_Diana": 0.20045468148212717,
+    "s_urban_Sava": 0.09376788192961695,
+    "s_urban_Amoron'i mania": 0.14692285444654732,
+    "s_urban_Atsimo-Atsinana": 0.023180549993626183,
+    "s_urban_Haute matsiatra": 0.3312200069514256,
+    "s_urban_Ihorombe": 0.836705674032206,
+    "s_urban_Vatovavy Fitovinany": 0.06449200645161669,
+    "s_urban_Betsiboka": 0.21155160097009904,
+    "s_urban_Boeny": 0.2840530279377433,
+    "s_urban_Melaky": 0.2925893084722019,
+    "s_urban_Sofia": 0.05829910035235694,
+    "s_urban_Alaotra-Mangoro": 0.08408250761751804,
+    "s_urban_Analanjirofo": 0.11203079932657832,
+    "s_urban_Atsinanana": 0.10246567291258837,
+    "s_urban_Androy": 0.3191443915893821,
+    "s_urban_Anosy": 0.19234418157378186,
+    "s_urban_Atsimo-Andrefana": 0.6283220291521988,
+    "s_urban_Menabe": 0.613406056146492,
+    "s_fi_ag": 0.15726417714656418
+  },
+  "census": {
+    "census: range width": {
+      "droughtScale": 0.884,
+      "subsistence": 0.336,
+      "urbanMult": 0.758,
+      "movingCost": 0.883,
+      "shareFraction": 0.891,
+      "decisionRate": 0.881,
+      "capScale": 0.646
+    },
+    "census: truth inside": {
+      "droughtScale": 0.9,
+      "subsistence": 0.95,
+      "urbanMult": 0.925,
+      "movingCost": 0.9,
+      "shareFraction": 0.925,
+      "decisionRate": 0.875,
+      "capScale": 0.925
+    },
+    "census: correlation": {
+      "droughtScale": 0.089,
+      "subsistence": 0.943,
+      "urbanMult": 0.567,
+      "movingCost": 0.347,
+      "shareFraction": 0.171,
+      "decisionRate": 0.303,
+      "capScale": 0.699
+    }
+  },
+  "with_move_rate": {
+    "+ move rate: range width": {
+      "droughtScale": 0.832,
+      "subsistence": 0.33,
+      "urbanMult": 0.755,
+      "movingCost": 0.882,
+      "shareFraction": 0.885,
+      "decisionRate": 0.861,
+      "capScale": 0.632
+    },
+    "+ move rate: truth inside": {
+      "droughtScale": 0.9,
+      "subsistence": 0.95,
+      "urbanMult": 0.925,
+      "movingCost": 0.9,
+      "shareFraction": 0.9,
+      "decisionRate": 0.875,
+      "capScale": 0.925
+    },
+    "+ move rate: correlation": {
+      "droughtScale": 0.514,
+      "subsistence": 0.951,
+      "urbanMult": 0.543,
+      "movingCost": 0.373,
+      "shareFraction": 0.095,
+      "decisionRate": 0.434,
+      "capScale": 0.701
+    }
+  },
+  "real_settings_within_bands": 2273,
+  "real_closest_worst_gap": 0.7692910432815552,
+  "real_best_params": {
+    "droughtScale": 0.3505,
+    "subsistence": 2.7705,
+    "urbanMult": 1.8535,
+    "movingCost": 147.0115,
+    "shareFraction": 0.0666,
+    "decisionRate": 0.2961,
+    "capScale": 2.8393
+  },
+  "fake_settings_within_bands_median": 269110
+}

@@ -1,0 +1,63 @@
+{
+  "_about": "Real-world figures the model should reproduce. Copied from rolsmith/MIDAS-Madagascar, Calibration Testing/buildNextRound.m.",
+  "urban_share_2018": {
+    "_source": "2018 RGPH census (Madagascar), madagascar_migrant_population_by_region.csv: urban population / total population. Region order = model (shapefile) order.",
+    "Analamanga": 0.3784,
+    "Bongolava": 0.0663,
+    "Itasy": 0.1685,
+    "Vakinankaratra": 0.1505,
+    "Diana": 0.3396,
+    "Sava": 0.1856,
+    "Amoron'i mania": 0.1287,
+    "Atsimo-Atsinana": 0.0711,
+    "Haute matsiatra": 0.1707,
+    "Ihorombe": 0.0948,
+    "Vatovavy Fitovinany": 0.0948,
+    "Betsiboka": 0.1294,
+    "Boeny": 0.3584,
+    "Melaky": 0.1088,
+    "Sofia": 0.1207,
+    "Alaotra-Mangoro": 0.1402,
+    "Analanjirofo": 0.1582,
+    "Atsinanana": 0.2755,
+    "Androy": 0.0959,
+    "Anosy": 0.1614,
+    "Atsimo-Andrefana": 0.1418,
+    "Menabe": 0.1621
+  },
+  "food_insecurity": {
+    "_source": "Harvey et al. (2014), Phil. Trans. R. Soc. B 369:20130089: survey of 600 smallholder households, 2011. Mean 3.8 months/year without enough food; 5.5% insecure all year; 75% insecure at some point in the year.",
+    "target": 0.317,
+    "lower": 0.05,
+    "upper": 0.75
+  },
+  "population_share_2018": {
+    "_source": "2018 RGPH census, Tableau 2.2 (population in ordinary households by region), from rolsmith/MIDAS-Madagascar Data/Tableau_2.2_population_menages_ordinaires.csv: region total / national total (25674196).",
+    "_use": [
+      "Analamanga"
+    ],
+    "_why_only_Analamanga": "The sim's 1985 starting shares (GHS-POP) differ from the 2018 census by up to a factor of 3 in small regions (Ihorombe 0.006 vs 0.016, Melaky, Androy, Menabe about half), and every region has the same birth and death rates, so those gaps say more about the starting data than about migration. Scoring all 22 made the calibration give up on town jobs. Analamanga's 1985 and 2018 shares agree (0.125, 0.141), so it is used as the guard against the capital runaway (review D4).",
+    "Analamanga": 0.1412,
+    "Bongolava": 0.0261,
+    "Itasy": 0.035,
+    "Vakinankaratra": 0.081,
+    "Diana": 0.0347,
+    "Sava": 0.0438,
+    "Amoron'i mania": 0.0326,
+    "Atsimo-Atsinana": 0.0401,
+    "Haute matsiatra": 0.0563,
+    "Ihorombe": 0.0163,
+    "Vatovavy Fitovinany": 0.0561,
+    "Betsiboka": 0.0153,
+    "Boeny": 0.0362,
+    "Melaky": 0.012,
+    "Sofia": 0.0587,
+    "Alaotra-Mangoro": 0.0487,
+    "Analanjirofo": 0.0448,
+    "Atsinanana": 0.0576,
+    "Androy": 0.0351,
+    "Anosy": 0.0315,
+    "Atsimo-Andrefana": 0.07,
+    "Menabe": 0.027
+  }
+}

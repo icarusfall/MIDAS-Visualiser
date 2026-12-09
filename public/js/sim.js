@@ -27,7 +27,7 @@
 export const CATEGORY = {
   unskilled1: "urban", unskilled2: "urban", skilled: "skilled", school: "school",
   rice_north: "rice", rice_south: "rice", maize: "maize", cassava: "cassava",
-  vanilla: "vanilla", industrial_crop: "cash",
+  vanilla: "vanilla", industrial_crop: "cash", fallback: "fallback",
 };
 
 // Values Roland's readParameters.m uses before calibration. The defaults
@@ -61,6 +61,70 @@ export const DEFAULT_PARAMS = {
   meetNew: 0.08,             // agentParameters.meetNewMean (scaled)
   maxContacts: 8,
   perceptionNoise: 0.10,     // modelParameters.utility_noise (scaled up)
+
+  // Phase A switches: closer to Roland's 2026 MATLAB (Livestock_implementation
+  // branch). The defaults keep the visualiser's original behaviour; see
+  // ROLAND_2026 below and calibration/matlab_review.md for the reasoning.
+  jobTable: "main",          // "main" | "roland2026": which utility_layers_v1.csv
+  townCaps: false,           // hard regional cap on town jobs from the 2018 census
+  capScale: 1,               // modelParameters.nonAgCapacityScale (town caps only, see review D11)
+  capBase: "fixed",          // "fixed": 1985 adults x national growth | "regional": current adults (dynamicNExpected)
+  capPrereqSum: false,       // add unskilled2's places to unskilled1's, as createUtilityLayers.m does (review D3)
+  slotCheck: "after",        // "after": full jobs stripped after choosing (MATLAB) | "before": only open jobs offered (review D1)
+  afford: "credit",          // "credit": borrow up to creditMultiplier x costs paid | "liquidity": no debt (MATLAB 2026)
+  expect: "rolling",         // "rolling": 2-year average | "decay": formExpectation.m arm 4
+  expectDecay: 0.05,         // modelParameters.expectationDecayRate, per YEAR as the code applies it (review D7)
+  expectShockYears: 3,       // modelParameters.expectationShockWindow (12 quarters)
+  aspire: "off",             // value school by the skilled job it leads to, for the years after it ends
+                             // (choosePortfolio.m's "aspirational chunk"; review D13).
+                             // "matlab": at the full skilled income, as MATLAB does |
+                             // "chance": x the chance of a skilled place (places / (holders + students)).
+                             // Either way, leaving school (done, or 23) triggers a decision (review D14).
+  jobSearch: false,          // with town caps: an adult with no job reconsiders every quarter (review D12)
+  // Towards the intended model (calibration/intended_model.md, V1-V6)
+  fallback: false,           // V1: a basic job in every region, always open, no entry cost, pay falls with
+                             // numbers (subsistence farming / informal work; I12). Movers whose chosen
+                             // job is full fall back on it.
+  fallbackShare: 0.9,        // its income at normal crowding, as a share of a year's food need
+                             // (4 x subsistence): enough to scrape by, not to get ahead
+  placeOdds: "certain",      // V2: "certain": capped jobs valued as if a place were sure (MATLAB code) |
+                             // "informed": open place -> 1, full -> a guess up to placeGuess (expectedProbOpening; E012)
+  placeGuess: 0.4,           // agentParameters.uninformedMaxExpectedProbJoinLayerMean
+  distressMode: "best",      // V3: "best": best option elsewhere (MATLAB) | "nearest": nearest known region,
+                             // fallback job for a quarter, then a normal decision (I6; needs fallback)
+  distressRule: "years",     // "years": distressYears food-insecure years in a row (Variant A) |
+                             // "shortfall": after using up its savings, the household still can't cover
+                             // more than half the year's food (Variant F, with wealth standing in for stores)
+  distressShortfall: 0.5,    // modelParameters.distressShortfallFrac
+  hardshipReview: 1,         // V4: chance of reviewing options is multiplied by this after a food-insecure year (I5)
+  landTied: false,           // V6: farm entry costs belong to a region; education counts everywhere (I7)
+  familyPlot: false,         // children inherit their mother's small-farm access, so a graduate who
+                             // finds no town job can go back to the family farm (review D15)
+};
+
+// Everything phase A copies from Roland's 2026 model, in one preset.
+// ROLAND_2026_FIXED below changes the four places where we think the MATLAB
+// logic goes wrong (review D1, D12, D13/D14, D15); it is what we calibrate.
+export const ROLAND_2026 = {
+  jobTable: "roland2026", townCaps: true, capBase: "regional",
+  slotCheck: "after", afford: "liquidity", expect: "decay", aspire: "matlab",
+};
+export const ROLAND_2026_FIXED = {
+  ...ROLAND_2026, slotCheck: "before", aspire: "chance", familyPlot: true, jobSearch: true,
+};
+// The intended model: what the code's comments and the 8 December review say
+// the model should do (calibration/intended_model.md, V1-V7).
+export const INTENDED = {
+  ...ROLAND_2026,
+  aspire: "chance",          // school valued by the chance of a skilled place (D13, D14)
+  fallback: true,            // V1
+  placeOdds: "informed",     // V2
+  slotCheck: "after",        //   ... nobody is barred from trying; the unlucky fall back (V1)
+  distress: true, distressMode: "nearest", distressRule: "shortfall",  // V3
+  hardshipReview: 3,         // V4 (a dial in calibration)
+  expectDecay: 0.2,          // V5: a half-life of about 14 quarters, as intended (E010)
+  landTied: true,            // V6
+  capBase: "fixed",          // V7: town jobs don't grow with arrivals (D4)
 };
 
 const START_YEAR = 1985;
@@ -103,7 +167,12 @@ export class Simulation {
     this.data = data;
     this.p = { ...DEFAULT_PARAMS, ...params };
     this.rand = mulberry32(this.p.seed);
-    this.layers = data.layers;
+    this.layers = this.p.jobTable === "roland2026" ? data.layersRoland2026 : data.layers;
+    if (this.p.fallback) this.layers = [...this.layers, {
+      name: "fallback", meanUtility: this.p.fallbackShare * 4 * this.p.subsistence, agricultural: true, time: [1, 1, 1, 1],
+      durationMin: 0, accessCost: null, prereq: null, nExpectedFrac: 0.1, hardSlot: false, restrictTo: null,
+      droughtMinYield: null, harvestMonth: null, crop: null, subsistenceFraction: 0, income: [1, 1, 1, 1],
+    }];
     this.L = this.layers.length;
     this.regions = data.regions;
     this.R = this.regions.length;
@@ -185,7 +254,9 @@ export class Simulation {
   preparePortfolios() {
     // all combinations of up to 3 layers that fit the per-quarter time budget
     const L = this.L, out = [[]];
+    const fb = this.layers.findIndex((l) => l.name === "fallback");
     const fits = (combo) => {
+      if (combo.length > 1 && combo.includes(fb)) return false;
       const mixes = combo.some((l) => this.layers[l].agricultural) && combo.some((l) => !this.layers[l].agricultural);
       for (let q = 0; q < 4; q++) {
         let t = mixes ? this.p.ruralUrbanTime : 0;
@@ -256,6 +327,7 @@ export class Simulation {
     }
     this.startAdults = this.countAdultsByRegion();
     this.capacityScale = 1;
+    this.refreshCapacity(this.startAdults);
     // initial network: 2 contacts, mostly local, some further away
     for (const a of this.agents) {
       for (let k = 0; k < 2; k++) this.link(a, this.pickNewContact(a));
@@ -263,6 +335,7 @@ export class Simulation {
     // initial jobs: adults choose greedily, one at a time, so crowding
     // spreads people across jobs (stand-in for assignInitialLayers.m)
     this.counts = this.emptyCounts();
+    this.live = this.counts;            // same array during set-up
     this.yieldFactors = this.computeYields(START_YEAR);
     const order = this.shuffled(this.agents.filter((a) => a.age >= AGE_DECISION));
     for (const a of order) {
@@ -275,6 +348,54 @@ export class Simulation {
       const v = this.congested(l, this.annualBase(r, l), this.counts[r][l], this.nExpected(r, l));
       return [v / 4, v / 4, v / 4, v / 4, v / 4, v / 4, v / 4, v / 4];
     }));
+    if (this.p.expect === "decay") this.initDecayExpectations();
+  }
+
+  // ---------------------------------------------------------- expectations
+  // formExpectation.m arm 4: a recency-weighted mean of each quarter of the
+  // year (weight exp(-decay x age in years), over complete past years only),
+  // plus, for each future year, the deviation of one of the last few complete
+  // years drawn at random (the same year for every job). Region-level here;
+  // MATLAB keeps a history per agent of the places it has observed.
+  initDecayExpectations() {
+    this.decS = []; this.decW = []; this.yearRows = [];
+    for (let r = 0; r < this.R; r++) {
+      this.decS.push([]); this.decW.push([]);
+      for (let l = 0; l < this.L; l++) {
+        const v = this.memory[r][l][0];      // the seed year, as in memory
+        this.decS[r].push([v, v, v, v]); this.decW[r].push([1, 1, 1, 1]);
+      }
+    }
+    this.thisYear = this.regions.map(() => this.layers.map(() => [0, 0, 0, 0]));
+    this.recomputeDecaySummary();
+  }
+
+  // After a year completes: fold it into the weighted means, remember it for
+  // shocks, then cache per region x job the mean annual income M and the
+  // annual deviation of each recent year R[k].
+  foldYear() {
+    const f = Math.exp(-this.p.expectDecay);
+    for (let r = 0; r < this.R; r++) for (let l = 0; l < this.L; l++) {
+      const S = this.decS[r][l], W = this.decW[r][l], x = this.thisYear[r][l];
+      for (let q = 0; q < 4; q++) { S[q] = S[q] * f + x[q]; W[q] = W[q] * f + 1; }
+    }
+    this.yearRows.push(this.thisYear);
+    if (this.yearRows.length > this.p.expectShockYears) this.yearRows.shift();
+    this.thisYear = this.regions.map(() => this.layers.map(() => [0, 0, 0, 0]));
+    this.recomputeDecaySummary();
+  }
+
+  recomputeDecaySummary() {
+    this.decM = []; this.decR = [];
+    for (let r = 0; r < this.R; r++) {
+      this.decM.push([]); this.decR.push([]);
+      for (let l = 0; l < this.L; l++) {
+        const S = this.decS[r][l], W = this.decW[r][l];
+        const m = [0, 1, 2, 3].map((q) => S[q] / W[q]);
+        this.decM[r].push(m[0] + m[1] + m[2] + m[3]);
+        this.decR[r].push(this.yearRows.map((yr) => yr[r][l].reduce((s, v, q) => s + v - m[q], 0)));
+      }
+    }
   }
 
   // Starting jobs are free, like assignInitialLayers.m, which MIDAS also
@@ -282,19 +403,24 @@ export class Simulation {
   // instead of having to buy it. Greedy choice given current crowding.
   startingJob(a) {
     const annual = this.layers.map((_, l) => this.annualBase(a.region, l));
+    const aspire = this.aspireShare(a), sc = this.layerIndex.school, sk = this.layerIndex.skilled;
     let best = [], bestV = -Infinity;
     for (const p of this.regionPortfolios[a.region]) {
       if (!this.prereqOK(a, p)) continue;
+      // first jobs only go to open places (MATLAB caps births; it leaves the
+      // 1985 population uncapped, which we don't copy: review D2)
+      if (this.p.townCaps && !p.every((l) => this.hasPlace(a, a.region, l))) continue;
       let v = 0;
-      for (const l of p) v += this.congested(l, annual[l], this.counts[a.region][l] + 1, this.nExpected(a.region, l));
+      for (const l of p) v += this.congested(l, annual[l], this.live[a.region][l] + 1, this.nExpected(a.region, l));
+      if (aspire && p.includes(sc)) v += annual[sk] * aspire * this.placeChance(a.region);
       v *= 0.85 + this.rand() * 0.3;
       if (v > bestV) { bestV = v; best = p; }
     }
     a.port = best;
     for (const l of best) {
-      this.counts[a.region][l]++;
+      this.live[a.region][l]++;
       const k = this.layers[l].accessCost;
-      if (k) a.paid[k] = true;
+      if (k) a.paid[this.payKey(k, a.region)] = true;
     }
     Object.assign(a, this.homePoint(a.region, a.port));
   }
@@ -303,13 +429,15 @@ export class Simulation {
     const a = {
       id: this.agents.length, alive: true, region, age, female,
       wealth: 0, port: [], exp: new Float32Array(this.L), schoolDone: false,
-      paid: {}, contacts: [], fiYears: 0, yearStartWealth: 0, trapped: false,
+      paid: {}, contacts: [], fiYears: 0, shortfall: 0, yearStartWealth: 0, trapped: false,
       lon: 0, lat: 0, born: this.t,
     };
     this.agents.push(a);
     if (mother) {
       a.lon = mother.lon; a.lat = mother.lat;
       this.link(a, mother);
+      const plot = this.payKey("smallFarmCost", mother.region);
+      if (this.p.familyPlot && mother.paid[plot]) a.paid[plot] = true;
     }
     return a;
   }
@@ -359,8 +487,43 @@ export class Simulation {
   }
 
   // ---------------------------------------------------------- economics
-  nExpected(r, l) {
-    return Math.max(1, Math.floor(this.startAdults[r] * this.capacityScale * this.layers[l].nExpectedFrac));
+  nExpected(r, l) { return this.nExp[r][l]; }
+
+  // Is layer l hard-capped (a fixed number of places per region)?
+  capped(l) {
+    if (!this.p.townCaps) return false;
+    const L = this.layers[l];
+    return !!L.hardSlot || !L.agricultural && L.name !== "school";
+  }
+
+  // Places in each region x job, recomputed every quarter (midasMainLoop.m
+  // capacity block). Also the crowding reference for incomes.
+  refreshCapacity(adultsNow) {
+    const p = this.p, cap = this.data.townCapacity?.byRegion;
+    const base = (r) => p.capBase === "regional" ? adultsNow[r] : this.startAdults[r] * this.capacityScale;
+    const raw = this.regions.map((reg, r) => this.layers.map((L, l) => {
+      let frac = L.nExpectedFrac;
+      if (p.townCaps && cap && cap[reg.name] && cap[reg.name][L.name] != null) frac = cap[reg.name][L.name] * p.capScale;
+      return Math.floor(base(r) * frac);
+    }));
+    this.nExp = raw.map((row) => row.map((v, l) => {
+      let n = v;
+      if (p.capPrereqSum) for (let k = 0; k < this.L; k++) if (this.layers[k].prereq === this.layers[l].name) n += row[k];
+      return Math.max(1, n);
+    }));
+  }
+
+  // Is there a free place in job l in region r? Keeping a job you already
+  // hold in the region you are in is always allowed (incumbency exemption).
+  hasPlace(a, r, l) {
+    if (!this.capped(l)) return true;
+    if (r === a.region && a.port.includes(l)) return true;
+    return this.live[r][l] < this.nExp[r][l];
+  }
+
+  takeJobs(a, r, port, sign) {
+    if (!this.p.townCaps) return;     // keeps the original sim bit-for-bit
+    for (const l of port) this.live[r][l] += sign;
   }
 
   // Congestion formula from createUtilityLayers.m (mixed subsistence/market)
@@ -398,6 +561,40 @@ export class Simulation {
 
   quarterBase(r, l) {
     return this.annualBase(r, l) * this.quarterShare[l][this.t % 4];
+  }
+
+  // Share of the planning horizon's value that the skilled job adds to a
+  // portfolio containing school: the discounted years after school ends,
+  // over the annuity. 0 when the switch is off or school is already done.
+  // MATLAB values the "aspirational chunk" at an average skilled income and
+  // ignores whether a skilled place will be free; so do we.
+  aspireShare(a) {
+    const p = this.p;
+    if (p.aspire === "off" || a.schoolDone) return 0;
+    const sc = this.layerIndex.school;
+    const left = Math.max(0, this.layers[sc].durationMin - a.exp[sc]);
+    let tail = 0, all = 0;
+    for (let y = 1; y <= p.horizonYears; y++) {
+      const w = Math.pow(1 + p.discountRate, -y);
+      all += w;
+      if (y > Math.ceil(left / 4)) tail += w;
+    }
+    return tail / all;
+  }
+
+  // How likely a student in region r is to find a skilled place, as the
+  // "chance" aspiration sees it: places over holders plus students.
+  placeChance(r) {
+    if (this.p.aspire !== "chance" || !this.p.townCaps) return 1;
+    const sk = this.layerIndex.skilled, sc = this.layerIndex.school;
+    const want = this.live[r][sk] + this.live[r][sc];
+    return want > 0 ? Math.min(1, this.nExp[r][sk] / want) : 1;
+  }
+
+  // The key under which an access cost is recorded as paid: land belongs to
+  // the region it was bought in when landTied is on (V6, I7).
+  payKey(k, r) {
+    return this.p.landTied && (k === "smallFarmCost" || k === "largeFarmCost") ? k + "@" + r : k;
   }
 
   prereqOK(a, p) {
@@ -453,6 +650,10 @@ export class Simulation {
         ys.nAll[a.region]++; if (fi) ys.fiAll[a.region]++;
         if (isAg) { ys.nAg[a.region]++; if (fi) ys.fiAg[a.region]++; }
         a.fiYears = fi ? a.fiYears + 1 : Math.max(0, a.fiYears - 1);
+        // the year's food need left uncovered after income and any savings held at the start
+        const need = 4 * this.p.subsistence;
+        const covered = a.wealth - a.yearStartWealth + need + Math.max(0, a.yearStartWealth);
+        a.shortfall = Math.max(0, need - covered) / need;
         const cat = a.port.length ? CATEGORY[this.layers[a.port[0]].name] : "none";
         jobs[cat] = (jobs[cat] || 0) + 1;
       }
@@ -476,13 +677,24 @@ export class Simulation {
 
     // 1. who does what, where (counts drive congestion)
     this.counts = this.emptyCounts();
-    for (const a of this.agents) if (a.alive) for (const l of a.port) this.counts[a.region][l]++;
+    const adultsNow = new Float64Array(this.R);
+    for (const a of this.agents) {
+      if (!a.alive) continue;
+      for (const l of a.port) this.counts[a.region][l]++;
+      if (a.age >= AGE_DECISION) adultsNow[a.region]++;
+    }
+    this.refreshCapacity(adultsNow);
+    // live place counts: start from this census, change as agents commit
+    this.live = this.counts.map((row) => Float64Array.from(row));
 
     // 2. this quarter's income per person in each region x job
     this.income = this.regions.map((_, r) => this.layers.map((_, l) =>
       this.congested(l, this.quarterBase(r, l), this.counts[r][l], this.nExpected(r, l))));
     for (let r = 0; r < this.R; r++) for (let l = 0; l < this.L; l++) {
       const m = this.memory[r][l]; m.shift(); m.push(this.income[r][l]);
+    }
+    if (this.p.expect === "decay") {
+      for (let r = 0; r < this.R; r++) for (let l = 0; l < this.L; l++) this.thisYear[r][l][q] = this.income[r][l];
     }
 
     // 3. agents live their quarter, in random order
@@ -499,14 +711,19 @@ export class Simulation {
       }
       if (this.rand() < p.meetNew) this.link(a, this.pickNewContact(a));
       for (const l of a.port) a.exp[l]++;
-      if (a.port.includes(this.layerIndex.school) && a.exp[this.layerIndex.school] >= 16) {
-        a.schoolDone = true;
+      let leftSchool = false;
+      if (a.port.includes(this.layerIndex.school)) {
+        if (!a.schoolDone && a.exp[this.layerIndex.school] >= 16) { a.schoolDone = true; leftSchool = true; }
+        if (a.age > 22 && a.age <= 22.25) leftSchool = true;
       }
       if (a.age < AGE_DECISION) continue;
 
       if (!a.startedWork) { a.startedWork = true; if (a.port.length === 0) { this.startingJob(a); continue; } }
-      const distress = p.distress && a.fiYears >= p.distressYears;
-      if (distress || this.rand() < p.decisionRate) this.decide(a, distress);
+      const distress = p.distress && (p.distressRule === "shortfall" ? a.shortfall > p.distressShortfall : a.fiYears >= p.distressYears);
+      // with town caps, someone left with no job looks for one every quarter
+      const looking = (leftSchool && p.aspire !== "off") || (p.townCaps && p.jobSearch && !a.port.length) || a.mustDecide;
+      const rate = a.fiYears > 0 ? p.decisionRate * p.hardshipReview : p.decisionRate;   // V4
+      if (distress || looking || this.rand() < rate) this.decide(a, distress);
     }
 
     // 4. get paid, share with the network, pay for food
@@ -528,17 +745,45 @@ export class Simulation {
       a.wealth += inc - shared - p.subsistence;
     }
 
-    if (q === 3) this.endYear();
+    if (q === 3) {
+      this.endYear();
+      if (p.expect === "decay") this.foldYear();
+    }
     this.t++;
     if (!this.done && this.t % 4 === 0) this.newYear();
   }
 
   // ---------------------------------------------------------- decisions
+  // Expected worth of each job in region r over the planning horizon, in the
+  // same units as costs. "rolling": the last 2 years' average x 4 x annuity.
+  // "decay": recency-weighted mean year plus, for each future year, the
+  // deviation of a randomly drawn recent year (formExpectation.m arm 4).
+  expectedValues(r, annuity, noise) {
+    const p = this.p;
+    if (p.expect !== "decay") {
+      // per year; the caller multiplies the sum by the annuity (keeps the
+      // original arithmetic order, so results are identical)
+      return this.memory[r].map((m) => (m.reduce((s, v) => s + v, 0) / m.length) * 4 * noise);
+    }
+    const nK = this.yearRows.length;
+    const c = new Float64Array(nK);
+    if (nK) for (let y = 1; y <= p.horizonYears; y++) c[Math.floor(this.rand() * nK)] += Math.pow(1 + p.discountRate, -y);
+    const M = this.decM[r], R = this.decR[r];
+    return M.map((m, l) => {
+      let v = m * annuity;
+      for (let k = 0; k < nK; k++) v += c[k] * R[l][k];
+      return v * noise;
+    });
+  }
+
+  // ---------------------------------------------------------- choosing
   // Simplified choosePortfolio.m: look at a handful of regions the agent
   // knows about (home, where contacts live, one random), find the best
   // affordable mix of jobs in each, and move if it is clearly better.
   decide(a, distress) {
     const p = this.p;
+    a.mustDecide = false;
+    if (distress && p.distressMode === "nearest" && p.fallback) return this.distressMove(a);
     const cands = new Set([a.region]);
     for (const id of a.contacts) { const c = this.agents[id]; if (c.alive) cands.add(c.region); }
     cands.add(Math.floor(this.rand() * this.R));
@@ -546,30 +791,37 @@ export class Simulation {
     if (cands.size === 0) cands.add((a.region + 1) % this.R);
 
     const annuity = (1 - Math.pow(1 + p.discountRate, -p.horizonYears)) / p.discountRate;
-    const credit = p.creditMultiplier * Object.keys(a.paid).reduce((s, k) => s + (p[k] ?? 0), 0);
+    const credit = p.creditMultiplier * Object.keys(a.paid).reduce((s, k) => s + (p[k.split("@")[0]] ?? 0), 0);
     const contactsIn = new Set(a.contacts.map((id) => this.agents[id]).filter((c) => c.alive).map((c) => c.region));
 
+    const floor = p.afford === "liquidity" ? 0 : -credit;
+    const aspire = this.aspireShare(a), sc = this.layerIndex.school, sk = this.layerIndex.skilled;
     let best = null, bestAny = null, currentValue = -Infinity;
     for (const r of cands) {
-      // expected yearly income per job here = last 2 years' average x 4
       const known = r === a.region || contactsIn.has(r);
       const noise = 1 + (this.rand() - 0.5) * p.perceptionNoise * (known ? 1 : 2);
-      const expAnnual = this.memory[r].map((m) => (m.reduce((s, v) => s + v, 0) / m.length) * 4 * noise);
+      const expValue = this.expectedValues(r, annuity, noise);
       const moveCost = r === a.region ? 0 : p.movingCost * this.moveCostShape[a.region][r];
+      // V2: the chance of getting a place in each capped job here: sure if
+      // one is open, otherwise a guess (one per job and region per decision)
+      const odds = p.townCaps && p.placeOdds === "informed"
+        ? this.layers.map((_, l) => (this.hasPlace(a, r, l) ? 1 : this.rand() * p.placeGuess)) : null;
       for (const port of this.regionPortfolios[r]) {
         if (!this.prereqOK(a, port)) continue;
-        let annual = 0, access = 0;
+        if (p.townCaps && p.slotCheck === "before" && !port.every((l) => this.hasPlace(a, r, l))) continue;
+        let worth = 0, access = 0;
         const newPaid = {};
         for (const l of port) {
-          annual += expAnnual[l];
-          const k = this.layers[l].accessCost;
-          if (k && !a.paid[k] && !newPaid[k]) { access += p[k] ?? 0; newPaid[k] = true; }
+          worth += odds ? expValue[l] * odds[l] : expValue[l];
+          const k = this.layers[l].accessCost, key = k && this.payKey(k, r);
+          if (k && !a.paid[key] && !newPaid[key]) { access += p[k] ?? 0; newPaid[key] = true; }
         }
+        if (aspire && port.includes(sc)) worth += expValue[sk] * aspire * this.placeChance(r);
         const cost = moveCost + access;
-        const value = annual * annuity - cost;
+        const value = (p.expect === "decay" ? worth : worth * annuity) - cost;
         const isCurrent = r === a.region && port.length === a.port.length && port.every((l) => a.port.includes(l));
         if (isCurrent) currentValue = value;
-        const affordable = isCurrent || distress || cost <= 0 || a.wealth - cost >= -credit;
+        const affordable = isCurrent || distress || cost <= 0 || a.wealth - cost >= floor;
         const option = { r, port, value, cost, newPaid };
         if (!bestAny || value > bestAny.value) bestAny = option;
         if (affordable && (!best || value > best.value)) best = option;
@@ -577,7 +829,10 @@ export class Simulation {
     }
 
     // trapped: the best option is somewhere else, but out of reach
-    const margin = Math.abs(currentValue) * p.inertia + 1;
+    // (an agent whose current jobs are no longer open to it -- school past 22,
+    // or no job at all -- has no current value: any gain will do. Before this
+    // fix the margin was infinite and such agents could never change again.)
+    const margin = Number.isFinite(currentValue) ? Math.abs(currentValue) * p.inertia + 1 : 1;
     a.trapped = !!(bestAny && bestAny.r !== a.region && (!best || bestAny.value > best.value + margin) &&
       bestAny.value > currentValue + margin);
 
@@ -585,19 +840,28 @@ export class Simulation {
     const gain = best.value - (currentValue === -Infinity ? -1e9 : currentValue);
     if (!distress && gain <= margin) return;
 
-    // commit
+    // commit: pay first, as choosePortfolio.m does
     a.wealth -= best.cost;
     Object.assign(a.paid, best.newPaid);
     const from = a.region;
     const oldPort = a.port;
-    a.port = best.port;
+    let port = best.port;
+    // MATLAB checks for free places only now, after paying: a job that is
+    // full is simply not given (review D1). Jobs already held in the same
+    // region are kept.
+    if (p.townCaps && p.slotCheck === "after") port = port.filter((l) => this.hasPlace(a, best.r, l));
+    // V1: nothing left -> the fallback job (I12)
+    if (!port.length && best.port.length && p.fallback) port = [this.layerIndex.fallback];
+    this.takeJobs(a, from, oldPort, -1);
+    this.takeJobs(a, best.r, port, +1);
+    a.port = port;
     if (best.r !== from) {
       a.region = best.r;
       const pt = this.homePoint(best.r, best.port);
       this.recentMoves.push({ from, to: best.r, fromLon: a.lon, fromLat: a.lat, toLon: pt.lon, toLat: pt.lat, distress, t: this.t, id: a.id });
       a.lon = pt.lon; a.lat = pt.lat;
       a.trapped = false;
-      if (distress) a.fiYears = 0;
+      if (distress) { a.fiYears = 0; a.shortfall = 0; }
       this.yearStats.moves++;
       if (distress) this.yearStats.distressMoves++;
       this.yearStats.flows[from][best.r]++;
@@ -606,6 +870,29 @@ export class Simulation {
       const isUrban = a.port.some((l) => !this.layers[l].agricultural);
       if (wasUrban !== isUrban || (a.lon === 0 && a.lat === 0)) Object.assign(a, this.homePoint(a.region, a.port));
     }
+  }
+
+  // V3 (I6): a household forced out goes to the nearest region it knows
+  // (where its contacts live; any region if it knows none), takes the fallback
+  // job, and makes a normal decision next quarter. It doesn't need to afford
+  // the move: most can find the fare.
+  distressMove(a) {
+    const p = this.p, from = a.region;
+    let known = [...new Set(a.contacts.map((id) => this.agents[id]).filter((c) => c.alive).map((c) => c.region))].filter((r) => r !== from);
+    if (!known.length) known = [...Array(this.R).keys()].filter((r) => r !== from);
+    const to = known.reduce((b, r) => (this.dist[from][r] < this.dist[from][b] ? r : b), known[0]);
+    a.wealth -= p.movingCost * this.moveCostShape[from][to];
+    const port = [this.layerIndex.fallback];
+    this.takeJobs(a, from, a.port, -1);
+    this.takeJobs(a, to, port, +1);
+    a.port = port;
+    a.region = to;
+    const pt = this.homePoint(to, port);
+    this.recentMoves.push({ from, to, fromLon: a.lon, fromLat: a.lat, toLon: pt.lon, toLat: pt.lat, distress: true, t: this.t, id: a.id });
+    a.lon = pt.lon; a.lat = pt.lat;
+    a.trapped = false; a.fiYears = 0; a.shortfall = 0; a.mustDecide = true;
+    this.yearStats.moves++; this.yearStats.distressMoves++;
+    this.yearStats.flows[from][to]++;
   }
 
   // ---------------------------------------------------------- read-outs

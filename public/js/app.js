@@ -6,17 +6,17 @@ const $$ = (s) => [...document.querySelectorAll(s)];
 
 const COLORS = {
   rice: "#7cd34a", maize: "#f2c94c", cassava: "#c58b4b", vanilla: "#c38cff", cash: "#ff8f3f",
-  urban: "#7fd0ff", skilled: "#ffffff", school: "#ff7ab8", none: "#8a8496",
+  urban: "#7fd0ff", skilled: "#ffffff", school: "#ff7ab8", fallback: "#b8a88a", none: "#8a8496",
 };
 const CAT_LABEL = {
   rice: "Rice farmer", maize: "Maize farmer", cassava: "Cassava farmer", vanilla: "Vanilla grower",
-  cash: "Cash-crop farmer", urban: "Town worker", skilled: "Skilled worker", school: "At school", none: "Child / no work",
+  cash: "Cash-crop farmer", urban: "Town worker", skilled: "Skilled worker", school: "At school", fallback: "Odd jobs / subsistence", none: "Child / no work",
 };
-const SHORT = { rice: "Rice", maize: "Maize", cassava: "Cassava", vanilla: "Vanilla", cash: "Cash crop", urban: "Town", skilled: "Skilled", school: "School", none: "Child" };
+const SHORT = { rice: "Rice", maize: "Maize", cassava: "Cassava", vanilla: "Vanilla", cash: "Cash crop", urban: "Town", skilled: "Skilled", school: "School", fallback: "Odd jobs", none: "Child" };
 const LAYER_LABEL = {
   unskilled1: "Town job (unskilled)", unskilled2: "Town job (experienced)", skilled: "Skilled job", school: "School",
   rice_north: "Rice (north)", rice_south: "Rice (south)", maize: "Maize", cassava: "Cassava",
-  vanilla: "Vanilla", industrial_crop: "Cash crops",
+  vanilla: "Vanilla", industrial_crop: "Cash crops", fallback: "Odd jobs / subsistence",
 };
 
 const LENSES = {

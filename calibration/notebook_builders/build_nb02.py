@@ -32,7 +32,7 @@ md(r"""
 """)
 
 code(r"""
-import json, subprocess, time, copy
+import json, os, subprocess, time, copy
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -48,13 +48,18 @@ runs = pd.read_csv("data/runs.csv")
 noise = pd.read_csv("data/noise.csv")
 targets = json.load(open("targets.json"))
 
-# the dials and the ranges they were drawn from (same as generate_runs.mjs)
+# the dials and the ranges they were drawn from (same as generate_runs.mjs);
+# a model version in its own folder (calibration/v2) lists its dials in dials.json
 DIALS = {"droughtScale": (0.05, 0.40), "subsistence": (0.3, 6.0), "urbanMult": (0.5, 2.0),
          "movingCost": (0, 200), "shareFraction": (0.01, 0.6), "decisionRate": (0.02, 0.30)}
+MODEL = json.load(open("model.json")) if os.path.exists("model.json") else {"preset": ""}
+if "dials" in MODEL: DIALS = {k: tuple(v) for k, v in MODEL["dials"].items()}
 dials = list(DIALS)
 regions = [k for k in targets["urban_share_2018"] if not k.startswith("_")]
 urban_cols = ["s_urban_" + r for r in regions]
-OUTPUTS = urban_cols + ["s_urban_national", "s_fi_ag"]
+# a model version may also be scored on each region's share of the population
+pop_cols = ["s_pop_" + r for r in regions] if "population_share_2018" in targets else []
+OUTPUTS = urban_cols + pop_cols + ["s_urban_national", "s_fi_ag"]
 print(f"{len(runs):,} runs; {len(dials)} dials in; {len(OUTPUTS)} outcomes out")
 """)
 
@@ -342,9 +347,19 @@ urban_target = np.array([targets["urban_share_2018"][r] for r in regions])
 fi_target = targets["food_insecurity"]["target"]
 FI_WEIGHT = 1.0
 ui = [OUTPUTS.index(c) for c in urban_cols]; fj = OUTPUTS.index("s_fi_ag")
+# population shares (v2 only), compared on a log scale so small regions count too
+# only the regions listed under "_use" are scored: the others start (1985) too far from the census to judge migration by
+pop_scored = targets.get("population_share_2018", {}).get("_use", regions)
+pj = [OUTPUTS.index("s_pop_" + r) for r in pop_scored] if pop_cols else []
+pop_target = np.array([targets["population_share_2018"][r] for r in pop_scored]) if pop_cols else np.ones(1)
+POP_WEIGHT = 0.25 if pop_cols else 0.0
+
+def pop_term(out):
+    if not pj: return 0
+    return POP_WEIGHT * ((np.log(np.clip(out[:, pj], 1e-4, None)) - np.log(pop_target)) ** 2).mean(1)
 
 def score_np(out):
-    return ((out[:, ui] - urban_target) ** 2).mean(1) + FI_WEIGHT * (out[:, fj] - fi_target) ** 2
+    return ((out[:, ui] - urban_target) ** 2).mean(1) + FI_WEIGHT * (out[:, fj] - fi_target) ** 2 + pop_term(out)
 
 # (a) brute force over the million
 s = score_np(preds)
@@ -357,11 +372,12 @@ opt = torch.optim.Adam([z], lr=0.05)
 for step in range(600):
     out = model(torch.sigmoid(z)) * ys_ + ym
     loss_each = ((out[:, ui] - ut) ** 2).mean(1) + FI_WEIGHT * (out[:, fj] - fi_target) ** 2
+    if pj: loss_each = loss_each + POP_WEIGHT * ((torch.log(out[:, pj].clamp(min=1e-4)) - T(np.log(pop_target))) ** 2).mean(1)
     opt.zero_grad(); loss_each.sum().backward(); opt.step()
 best_b = torch.sigmoid(z[loss_each.argmin()]).detach().cpu().numpy()
 
 to_dials = lambda d01: {d: round(float(lo[i] + d01[i] * (hi[i] - lo[i])), 3) for i, d in enumerate(dials)}
-runs["score"] = ((runs[urban_cols].values - urban_target) ** 2).mean(1) + FI_WEIGHT * (runs["s_fi_ag"] - fi_target) ** 2
+runs["score"] = score_np(runs[OUTPUTS].values)
 table = pd.DataFrame({
     "best of 4,000 real runs": {**{d: runs.loc[runs.score.idxmin(), "p_" + d] for d in dials}, "score": runs.score.min()},
     "(a) emulator, 1M random": {**to_dials(best_a), "score": s.min()},
@@ -378,7 +394,8 @@ The emulator *claims* those settings fit well, but it's only an imitation. So no
 
 code(r"""
 best_params = to_dials(best_b)
-res = subprocess.run(["node", "run_one.mjs", json.dumps(best_params), "5"], capture_output=True, text=True, check=True)
+res = subprocess.run(["node", MODEL.get("run_one", "run_one.mjs"), json.dumps(best_params), "5"] + ([MODEL["preset"]] if MODEL["preset"] else []),
+                     capture_output=True, text=True, check=True)
 real = json.loads(res.stdout)["mean"]
 real_vec = np.array([real[c[2:]] for c in OUTPUTS])
 emu_vec = emulate(best_b[None, :])[0]

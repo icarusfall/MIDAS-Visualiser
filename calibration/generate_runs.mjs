@@ -11,6 +11,8 @@
 //   node calibration/generate_runs.mjs --noise               40 settings x 10 seeds -> noise.csv
 //   node calibration/generate_runs.mjs --n 40 --seed 333 --seedbase 90000 --out calibration/data/truths.csv
 //                                                            hidden truths for the part 3 test
+//   add --model v2 to any of these: the phase A model (ROLAND_2026_FIXED in
+//   sim.js) with a seventh dial, capScale; files go to calibration/v2/data/
 //
 // Runs in parallel on all but one CPU core, and appends each finished run to
 // the CSV straight away, so a half-finished batch is still usable.
@@ -35,16 +37,28 @@ export const DIALS = {
   shareFraction:[0.01, 0.6],    // MIDAS incomeShareFractionMean: 0.01-0.6
   decisionRate: [0.02, 0.30],   // chance per quarter an adult reconsiders
 };
+
+// Model versions. "v1" is the original visualiser model, calibrated in
+// parts 1-4. "v2" is the intended model (INTENDED in sim.js; see
+// intended_model.md): Roland's 2026 census caps on town jobs plus the changes
+// V1-V7. It calibrates the number of town jobs as well as their wage (capScale
+// multiplies every region's census share of non-farm jobs), and how much a
+// bad year raises the chance of reviewing your options (hardshipReview).
+export const MODELS = {
+  v1: { preset: "", dials: DIALS, dir: "calibration/data" },
+  v2: { preset: "INTENDED", dials: { ...DIALS, capScale: [0.5, 4.0], hardshipReview: [1, 5] }, dir: "calibration/v2/data" },
+};
 import { runAndSummarise } from "./summaries.mjs";
 
 // ------------------------------------------------------------------ worker
 if (!isMainThread) {
-  const { Simulation } = await import(pathToFileURL(path.join(ROOT, "public/js/sim.js")));
+  const sim = await import(pathToFileURL(path.join(ROOT, "public/js/sim.js")));
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, "public/data/midas.json"), "utf8"));
+  const base = workerData.preset ? sim[workerData.preset] : {};
   parentPort.on("message", (job) => {
     if (job === "stop") process.exit(0);
     const t0 = Date.now();
-    const out = runAndSummarise(Simulation, data, job.params, job.seed, workerData.agents);
+    const out = runAndSummarise(sim.Simulation, data, { ...base, ...job.params }, job.seed, workerData.agents);
     parentPort.postMessage({ id: job.id, seed: job.seed, params: job.params, out, ms: Date.now() - t0 });
   });
 }
@@ -54,10 +68,13 @@ if (isMainThread) {
   const args = process.argv.slice(2);
   const opt = (k, d) => { const i = args.indexOf("--" + k); return i >= 0 ? args[i + 1] : d; };
   const noise = args.includes("--noise");
+  const model = MODELS[opt("model", "v1")];
+  if (!model) throw new Error("--model must be one of " + Object.keys(MODELS).join(", "));
+  const dials = model.dials;
   const n = +opt("n", 5000);
   const agents = +opt("agents", 2500);
   const workers = +opt("workers", Math.max(1, os.cpus().length - 1));
-  const outFile = path.resolve(ROOT, opt("out", noise ? "calibration/data/noise.csv" : "calibration/data/runs.csv"));
+  const outFile = path.resolve(ROOT, opt("out", model.dir + (noise ? "/noise.csv" : "/runs.csv")));
   const masterSeed = +opt("seed", 2018);
 
   // small seeded random number generator, so the batch is reproducible
@@ -68,14 +85,14 @@ if (isMainThread) {
   // use every slice exactly once, shuffled. Covers the space more evenly than
   // plain random draws, which matters when each run is expensive.
   function latinHypercube(count) {
-    const keys = Object.keys(DIALS);
+    const keys = Object.keys(dials);
     const cols = keys.map(() => {
       const idx = [...Array(count).keys()];
       for (let i = count - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
       return idx.map((k) => (k + rand()) / count);
     });
     return [...Array(count).keys()].map((i) => Object.fromEntries(keys.map((k, c) => {
-      const [lo, hi] = DIALS[k];
+      const [lo, hi] = dials[k];
       return [k, +(lo + cols[c][i] * (hi - lo)).toFixed(4)];
     })));
   }
@@ -106,7 +123,7 @@ if (isMainThread) {
   const stream = fs.createWriteStream(outFile, { flags: "a" });
   let finished = 0, next = 0, totalMs = 0;
   const started = Date.now();
-  const pool = [...Array(Math.min(workers, todo.length))].map(() => new Worker(fileURLToPath(import.meta.url), { workerData: { agents } }));
+  const pool = [...Array(Math.min(workers, todo.length))].map(() => new Worker(fileURLToPath(import.meta.url), { workerData: { agents, preset: model.preset } }));
 
   const write = (msg) => {
     const job = jobs[msg.id];

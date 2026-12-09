@@ -17,10 +17,12 @@ Standard library only. Reads:
 """
 
 import csv
+import io
 import json
 import math
 import os
 import struct
+import subprocess
 import sys
 
 SSPS = ["SSP2", "SSP5"]
@@ -135,6 +137,60 @@ def shp_to_features(shp_path, dbf_path, tol=0.004):
 
 
 # ---------------------------------------------------------------- csv helpers
+ROLAND_BRANCH = "origin/Livestock_implementation"
+
+
+def git_show(repo, branch, path):
+    """Read a file from a branch of the clone without checking it out."""
+    return subprocess.run(["git", "-C", repo, "show", "%s:%s" % (branch, path)],
+                          check=True, capture_output=True, text=True, encoding="utf-8").stdout.lstrip("﻿")
+
+
+def same_region(a, b):
+    """Region names differ in spelling across files ("Atsimo Atsinanana" vs
+    the shapefile's truncated "Atsimo-Atsinana"): compare letters only, allowing
+    one to be a prefix of the other."""
+    na = "".join(c for c in a.lower() if c.isalpha())
+    nb = "".join(c for c in b.lower() if c.isalpha())
+    return na.startswith(nb) or nb.startswith(na)
+
+
+def parse_layers(rows):
+    hdr = rows[0]
+    layers = []
+    for r in rows[1:]:
+        if not r:
+            continue
+        d = dict(zip(hdr, r))
+
+        def f(k, default=None):
+            v = d.get(k, "")
+            if v == "":
+                return default
+            try:
+                return float(v)
+            except ValueError:
+                return v
+        layers.append({
+            "name": r[0],
+            "meanUtility": f("mean_utility"),
+            "agricultural": f("localOnly") == 1,
+            "time": [f("timeQ%d" % q) for q in range(1, 5)],
+            "income": [f("incomeQ%d" % q) for q in range(1, 5)],
+            "durationMin": f("duration_min"),
+            "accessCost": d["access_cost_param"] or None,
+            "prereq": d["prereq"] or None,
+            "nExpectedFrac": f("nExpected_frac"),
+            "hardSlot": f("hard_slot") == 1,
+            "restrictTo": None if d["restrict_to"] == "ALL" else d["restrict_to"].split("|"),
+            "droughtMinYield": f("drought_min_yield"),
+            "harvestMonth": f("drought_harvest_month"),
+            "crop": d["grma_crop"] or None,
+            "subsistenceFraction": f("subsistence_fraction", 0.0),
+        })
+    return layers
+
+
 def read_csv(path):
     with open(path, newline="", encoding="utf-8-sig") as f:
         return list(csv.reader(f))
@@ -203,36 +259,23 @@ def main(repo):
     yield_first = int(rows[0][1][1:])
 
     # --- ways of earning a living --------------------------------------------
-    rows = read_csv(os.path.join(D, "utility_layers_v1.csv"))
-    hdr = rows[0]
-    layers = []
-    for r in rows[1:]:
-        d = dict(zip(hdr, r))
+    layers = parse_layers(read_csv(os.path.join(D, "utility_layers_v1.csv")))
 
-        def f(k, default=None):
-            v = d.get(k, "")
-            if v == "":
-                return default
-            try:
-                return float(v)
-            except ValueError:
-                return v
-        layers.append({
-            "name": r[0],
-            "meanUtility": f("mean_utility"),
-            "agricultural": f("localOnly") == 1,
-            "time": [f("timeQ%d" % q) for q in range(1, 5)],
-            "income": [f("incomeQ%d" % q) for q in range(1, 5)],
-            "durationMin": f("duration_min"),
-            "accessCost": d["access_cost_param"] or None,
-            "prereq": d["prereq"] or None,
-            "nExpectedFrac": f("nExpected_frac"),
-            "restrictTo": None if d["restrict_to"] == "ALL" else d["restrict_to"].split("|"),
-            "droughtMinYield": f("drought_min_yield"),
-            "harvestMonth": f("drought_harvest_month"),
-            "crop": d["grma_crop"] or None,
-            "subsistenceFraction": f("subsistence_fraction", 0.0),
-        })
+    # --- Roland's 2026 job table and census town-job capacity ---------------
+    # Read from his Livestock_implementation branch with `git show`, so the
+    # clone's working tree is never touched. See calibration/matlab_review.md.
+    layers_2026 = parse_layers(list(csv.reader(io.StringIO(
+        git_show(repo, ROLAND_BRANCH, "Data/utility_layers_v1.csv")))))
+    cap_rows = list(csv.reader(io.StringIO(
+        git_show(repo, ROLAND_BRANCH, "Data/nonag_capacity_by_region.csv"))))
+    cap_hdr = cap_rows[0]
+    town_capacity = {}
+    for n in names:
+        match = [r for r in cap_rows[1:] if same_region(r[0], n)]
+        if len(match) != 1:
+            raise SystemExit("capacity file: %d matches for region %r" % (len(match), n))
+        d = dict(zip(cap_hdr, match[0]))
+        town_capacity[n] = {k: float(d[k]) for k in ("nonag_frac", "unskilled1", "unskilled2", "skilled")}
 
     # --- national demography -------------------------------------------------
     demog = {}
@@ -263,6 +306,8 @@ def main(repo):
         "spei": {"meta": spei_meta, **spei},
         "yields": {"firstYear": yield_first, **yields},
         "layers": layers,
+        "layersRoland2026": layers_2026,
+        "townCapacity": {"source": "%s:Data/nonag_capacity_by_region.csv" % ROLAND_BRANCH, "byRegion": town_capacity},
         "demography": demog,
     }
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

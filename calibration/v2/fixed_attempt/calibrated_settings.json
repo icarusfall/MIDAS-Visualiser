@@ -1,0 +1,12 @@
+{
+  "params": {
+    "droughtScale": 0.355,
+    "subsistence": 3.102,
+    "urbanMult": 1.895,
+    "movingCost": 3.344,
+    "shareFraction": 0.049,
+    "decisionRate": 0.264,
+    "capScale": 2.598
+  },
+  "score_real": 0.0037918821357002166
+}

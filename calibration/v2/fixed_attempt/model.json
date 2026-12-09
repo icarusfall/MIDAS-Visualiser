@@ -1,0 +1,10 @@
+{
+  "about": "Calibration of the phase A model: ROLAND_2026_FIXED in public/js/sim.js, with capScale (number of town jobs) as a seventh dial. Same as MODELS.v2 in generate_runs.mjs.",
+  "preset": "ROLAND_2026_FIXED",
+  "run_one": "../run_one.mjs",
+  "dials": {
+    "droughtScale": [0.05, 0.40], "subsistence": [0.3, 6.0], "urbanMult": [0.5, 2.0],
+    "movingCost": [0, 200], "shareFraction": [0.01, 0.6], "decisionRate": [0.02, 0.30],
+    "capScale": [0.5, 4.0]
+  }
+}

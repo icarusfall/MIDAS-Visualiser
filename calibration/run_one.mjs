@@ -3,15 +3,19 @@
 // notebooks to check a neural network's answer against the real model.
 //
 //   node calibration/run_one.mjs '{"subsistence":3,"urbanMult":1.2}' 5
+//   node calibration/run_one.mjs '{...}' 5 ROLAND_2026_FIXED     (a preset from sim.js underneath)
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { runAndSummarise } from "./summaries.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const { Simulation } = await import(pathToFileURL(path.join(ROOT, "public/js/sim.js")));
+const sim = await import(pathToFileURL(path.join(ROOT, "public/js/sim.js")));
+const Simulation = sim.Simulation;
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, "public/data/midas.json"), "utf8"));
-const params = JSON.parse(process.argv[2] || "{}");
+const preset = process.argv[4] ? sim[process.argv[4]] : {};
+if (!preset) throw new Error("no preset called " + process.argv[4] + " in sim.js");
+const params = { ...preset, ...JSON.parse(process.argv[2] || "{}") };
 const seeds = +(process.argv[3] || 3);
 
 const outs = [];

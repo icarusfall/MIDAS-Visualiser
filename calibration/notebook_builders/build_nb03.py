@@ -152,7 +152,7 @@ X_all = (runs[["p_" + d for d in dials]].values - lo) / (hi - lo)
 pred_te = emulate_scaled(X_all[te], emu, saved["y_mean"], saved["y_std"]).cpu().numpy()
 gap_te = runs[OUTPUTS].values[te] - pred_te
 regions = [k for k in targets["urban_share_2018"] if not k.startswith("_")]
-OBSERVED = ["s_urban_" + r for r in regions] + ["s_fi_ag"]    # what a census + survey would show us
+OBSERVED = ["s_urban_" + r for r in regions] + (["s_pop_" + r for r in targets["population_share_2018"].get("_use", regions)] if "population_share_2018" in targets else []) + ["s_fi_ag"]    # what a census + survey would show us
 obs_idx = [OUTPUTS.index(c) for c in OBSERVED]
 
 def tolerance_bands(gaps, cols, want=0.95):
@@ -232,7 +232,9 @@ def plausible(observed, cloud_out=cloud_out, band_obs=sg[oi], min_keep=200):
 keep, _ = plausible(fake_census)
 print(f"{len(keep):,} of {N:,} settings can't be ruled out ({len(keep) / N:.2%})")
 
-fig, axes = plt.subplots(2, 3, figsize=(11, 5.5))
+ncol = (len(dials) + 1) // 2            # 2 x 3 for six dials
+fig, axes = plt.subplots(2, ncol, figsize=(11 * ncol / 3, 5.5))
+for ax in axes.ravel()[len(dials):]: ax.axis("off")
 for i, (ax, d) in enumerate(zip(axes.ravel(), dials)):
     ax.hist(to_real(cloud01[keep])[:, i], bins=40, range=(lo[i], hi[i]), color="#4d9fd6")
     ax.axvline(truth[i], color="black", lw=2, label="hidden truth")
@@ -292,7 +294,9 @@ TRUE = truths[["p_" + d for d in dials]].values
 
 def recovery_plot(rec, title):
     mid = np.array([r["mid"] for r in rec]); low = np.array([r["low"] for r in rec]); high = np.array([r["high"] for r in rec])
-    fig, axes = plt.subplots(2, 3, figsize=(11, 6.5))
+    ncol = (len(dials) + 1) // 2            # 2 x 3 for six dials
+    fig, axes = plt.subplots(2, ncol, figsize=(11 * ncol / 3, 6.5))
+    for ax in axes.ravel()[len(dials):]: ax.axis("off")
     for i, (ax, d) in enumerate(zip(axes.ravel(), dials)):
         inside = (TRUE[:, i] >= low[:, i]) & (TRUE[:, i] <= high[:, i])
         ax.errorbar(TRUE[:, i], mid[:, i], yerr=[mid[:, i] - low[:, i], high[:, i] - mid[:, i]],
@@ -407,7 +411,7 @@ Finally, the same test on the **real** 2018 figures. For each hidden truth we ca
 """)
 
 code(r"""
-real_obs = np.array([targets["urban_share_2018"][r] for r in regions] + [targets["food_insecurity"]["target"]])
+real_obs = np.array([targets["urban_share_2018"][r] for r in regions] + [targets["population_share_2018"][r] for r in (targets["population_share_2018"].get("_use", regions) if "population_share_2018" in targets else [])] + [targets["food_insecurity"]["target"]])
 best01, _ = best_fit(real_obs)
 keep_real, closest_real = plausible(real_obs)
 n_real = int(((cloud_out - T(real_obs)).abs() / sg[oi]).max(1).values.le(1).sum())
@@ -420,9 +424,9 @@ print(f"  the closest misses its worst number by {closest_real:.1f}x the band")
 code(r"""
 pred_best = emulate_scaled(best01[None, :], emu, saved["y_mean"], saved["y_std"]).cpu().numpy()[0]
 z = (real_obs - pred_best[obs_idx]) / band[obs_idx]
-names = regions + ["FOOD INSECURITY"]
+names = [c[2:].replace("urban_", "town: ").replace("pop_", "people: ").replace("fi_ag", "FOOD INSECURITY") for c in OBSERVED]
 order = np.argsort(z)
-plt.figure(figsize=(7, 6))
+plt.figure(figsize=(7, max(6, len(z) * 0.2)))
 plt.barh(np.arange(len(z)), z[order], color=["#d9822b" if abs(v) > 1 else "#4d9fd6" for v in z[order]])
 plt.axvline(-1, color="grey", ls=":"); plt.axvline(1, color="grey", ls=":")
 plt.yticks(np.arange(len(z)), [names[i] for i in order], fontsize=8)

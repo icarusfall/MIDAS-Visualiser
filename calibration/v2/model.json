@@ -1,0 +1,39 @@
+{
+  "about": "Calibration of the intended model: INTENDED in public/js/sim.js (see calibration/intended_model.md), with capScale (number of town jobs) and hardshipReview as seventh and eighth dials, and 2018 population shares as extra targets. Same as MODELS.v2 in generate_runs.mjs.",
+  "preset": "INTENDED",
+  "run_one": "../run_one.mjs",
+  "dials": {
+    "droughtScale": [
+      0.05,
+      0.4
+    ],
+    "subsistence": [
+      0.3,
+      6.0
+    ],
+    "urbanMult": [
+      0.5,
+      2.0
+    ],
+    "movingCost": [
+      0,
+      200
+    ],
+    "shareFraction": [
+      0.01,
+      0.6
+    ],
+    "decisionRate": [
+      0.02,
+      0.3
+    ],
+    "capScale": [
+      0.5,
+      4.0
+    ],
+    "hardshipReview": [
+      1,
+      5
+    ]
+  }
+}

@@ -21,6 +21,9 @@ export function runAndSummarise(Simulation, data, params, seed, agents = 2500) {
   out.move_rate = yrs.reduce((s, h) => s + h.moves / h.pop.reduce((a, b) => a + b, 0), 0) / yrs.length;
   out.trapped_share = yrs.reduce((s, h) => s + h.trapped / Math.max(1, h.adults), 0) / yrs.length;
   out.capital_pop_share = snap.pop[0] / snap.pop.reduce((a, b) => a + b, 0);
+  // 4. where people live: each region's share of the population (a target for model v2)
+  const popTotal = snap.pop.reduce((a, b) => a + b, 0);
+  data.regions.forEach((reg, r) => { out["pop_" + reg.name] = snap.pop[r] / popTotal; });
   out.mean_wealth = yrs.at(-1).meanWealth;
   return out;
 }
