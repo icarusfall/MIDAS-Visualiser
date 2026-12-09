@@ -2,7 +2,7 @@
 the v2 model (model.json) from v2's own data/ without touching the published
 v1 files one level up.
 
-    py -3.10 -I calibration/v2/run_notebooks.py [parts]  (needs data/runs.csv, noise.csv, truths.csv)
+    py -I calibration/v2/run_notebooks.py [parts]  (needs data/runs.csv, noise.csv, truths.csv)
 
 The notebooks' text was written for v1; their numbers and charts are v2's.
 """

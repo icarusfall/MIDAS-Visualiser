@@ -42,4 +42,4 @@ Each finished run is appended to the CSV straight away. If you stop the script a
 
 ## Running the notebooks
 
-Open a `.ipynb` file in VS Code, pick the Python 3.10 kernel when asked, and press **Shift+Enter** to run each cell in turn. They need `numpy`, `pandas`, `matplotlib` and (from step 2) `torch`, which are already installed on this machine.
+Open a `.ipynb` file in VS Code, pick the Python 3.14 kernel when asked, and press **Shift+Enter** to run each cell in turn. They need `numpy`, `pandas`, `matplotlib` and (from step 2) `torch`, which are already installed on this machine.
