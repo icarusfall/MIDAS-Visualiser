@@ -106,7 +106,20 @@ With twice the town jobs, the correlation is 0.91 and Analamanga holds 17.6% of 
      | Food insecurity | 0.23 | 0.17 | 0.317 |
 
      The new best settings (town wage ×0.67, moving cost 101) mostly switch movement off. The old ones move people in the wrong direction: they fill the highlands and empty the west (Menabe −31%, Melaky −30%, Boeny −27%).
-   - **A flaw in notebooks 3 and 4:** net migration as a share of the region's 2018 population blows up when a run nearly empties a small region. That makes the tolerance bands huge (±52 for Bongolava), so those notebooks can't test direction. Dividing by the national population (`s_net × s_pop`, which needs no new runs) would fix it.
+   - **Measure changed (10 December).** Net migration was divided by the region's own 2018 population, which blew up when a run nearly emptied a small region: tolerance bands up to ±52. It is now divided by the population of an average region (national population ÷ 22), for both the model and the census. Bands are now 0.09–0.3, and 0.75–1.7 for the big highland regions. The stored runs were converted (`s_net × s_pop × 22`), so no new runs were needed; `summaries.mjs` now computes it this way directly.
+   - **Rerun with the new measure** (real model, 3 seeds). Best settings: town wage ×1.0, town jobs ×2.2, subsistence 2.75, drought 0.09, money sent home 0.48, moving cost 31, decisions 2.2% a quarter, hardship ×1.01.
+
+     | Measure | Model | Census |
+     |---|---|---|
+     | Moves between regions a year | 0.64% | 0.87% |
+     | Food insecurity | 0.314 | 0.317 |
+     | Town-job shares: correlation | 0.94 | |
+     | Population shares: RMSE | 0.013 | |
+     | Net migration: correlation | +0.63 | |
+     | … leaving out Analamanga | −0.20 | |
+     | Analamanga net migration | +0.57 | +0.30 |
+
+     Everything fits well except direction. The +0.63 comes only from Analamanga, which the model overfills (twice the census figure). For the other 21 regions the model still has it backwards: Vakinankaratra gains slightly (census −0.23), and Boeny, Bongolava, Menabe and Ihorombe lose (census: they all gain). The census's other receivers lose people to the capital. The emulator-based notebook 4 claimed +0.76, so check its answers in the real model.
    - **What's missing from the model** (doubts, not yet decided):
      - land pressure: farm returns don't fall as a region fills, and empty land doesn't pull;
      - pull from other cities: town wages are the same everywhere (V9);
@@ -120,8 +133,27 @@ With twice the town jobs, the correlation is 0.91 and Analamanga holds 17.6% of 
 4. **Speed:** a run now takes about 16 s, against 6.7 s before. The chance-of-a-place calculation is the likely cost, and could be cached once per region per quarter.
 5. **The website:** decide whether `INTENDED` becomes a preset in the Rules tab or the default, and whether the /calibration page shows v2 alongside v1. Both need a commit and an OK to push.
 6. **V8, town and country per region (I4).** We have half of this already: agents switch between farm and town jobs within a region at no moving cost. A small switching cost and a town living-cost premium would make it the 44-node idea without doubling the map. Now testable against the migration target.
-7. **V9, town wage and job numbers by region:** the migration result above now argues for it (the port regions are receivers in the census, but losers in the model).
-8. **Land pressure:** farm returns that fall with population density, so crowded highlands push and the frontier pulls. A new mechanism, so it needs a decision with Roland.
+7. **V9, town wages that differ by region.** Proposal, for discussion with Roland (written up 10 December).
+   - **Now:** a town job pays the same everywhere: the job's national value (unskilled 10 or 20, skilled 30) × `urbanMult`. Regions differ only in how many town places they have (the census caps). So Mahajanga, Toamasina and Antsiranana pull no harder than a small market town, although the census has Boeny, Atsinanana and Diana as receivers.
+   - **Proposed switch `townWage`:**
+     - `"flat"` (today, and the MATLAB): no change.
+     - `"citySize"`: town pay in region *r* × (urban population of *r* ÷ the average region's)^*e*. Bigger cities pay more, the standard pattern behind urban wage premiums. One new dial: the elasticity *e*, range 0–0.15. Studies elsewhere mostly find 0.02–0.10. The urban population comes from the 2018 census, which we already have. That is one dial in place of 22 regional wages, so it can be calibrated.
+     - `"data"`: a wage index per region from a survey (EPM 2010 or ENEMPSI 2012 earnings by region), if Roland can get one. No dial, but it needs the data.
+   - **What it should fix:** port regions become receivers, and Analamanga's pull is partly explained by size rather than only by the national `urbanMult`.
+   - **What it won't fix:** moves to the rural frontier (Bongolava, Ihorombe, Menabe), which are about land, not wages.
+8. **Land pressure.** Proposal, for discussion with Roland (written up 10 December).
+   - **Now:** farm income already falls with crowding, but only partly and against the wrong yardstick:
+     - only the market part of a crop is affected (25–35% for rice, maize and cassava; all of vanilla);
+     - "crowded" means more farmers than the region's 1985 adults × national growth;
+     - so the highlands, already crowded in 1985, count as normal, and empty western land pays no more than anywhere else. Nothing pushes people off small highland plots or pulls them to the frontier.
+   - **Proposed switch `farmLand`:**
+     - `"start"` (today, and the MATLAB): no change.
+     - `"land"`: each region's expected number of farmers is set by its share of the country's cropland, not by its 1985 share of adults. The national total stays the same. The highlands then start above their expected number (lower farm income, a push), and the west below (a pull, as long as the frontier fills more slowly than it attracts).
+     - With `"land"`, a second dial `landShare` (0–1): how much of the subsistence part also falls with crowding. At 0 only the market part is affected, as now. Above 0, a smaller plot also means less food grown for the family, which is the push the literature describes in Vakinankaratra and Amoron'i Mania.
+   - **Data needed:** cultivated or cultivable land by region. Candidates: the 2004–05 agricultural census (Recensement de l'Agriculture), FAO/GAEZ, or a cropland map (ESA WorldCover or Copernicus land cover) summed over our region boundaries. The last we can do ourselves. The first is the most defensible, if Roland has it.
+   - **What it should fix:** the highland-to-frontier stream (Bongolava, Ihorombe, Menabe, Boeny, Betsiboka), and the model's current habit of emptying the west.
+   - **Order:** test it before V9. It targets the larger mismatch (net migration correlation 0.00), and the cropland map needs no help from anyone.
+9. **Distress moves to the nearest region** (84% of moves at the old best settings) swamp both signals above. Once 7 or 8 exists, test a distress rule that weighs the same incomes as a normal move, not just distance.
 
 ## Part 2: suggested changes for the MATLAB
 

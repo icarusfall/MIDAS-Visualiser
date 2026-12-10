@@ -360,7 +360,7 @@ def pop_term(out):
     if not pj: return 0
     return POP_WEIGHT * ((np.log(np.clip(out[:, pj], 1e-4, None)) - np.log(pop_target)) ** 2).mean(1)
 
-# census migration (v2): the move rate on a log scale (the model was ~5x too mobile), net moves per person as they are
+# census migration (v2): the move rate on a log scale (the model was ~5x too mobile), net moves per head of an average region (national population / 22) as they are
 MOVE_WEIGHT, NET_WEIGHT = (0.25, 1.0) if mig_cols else (0.0, 0.0)
 if mig_cols:
     mvj = OUTPUTS.index("s_move_rate"); nj = [OUTPUTS.index("s_net_" + r) for r in regions]
